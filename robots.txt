@@ -1,0 +1,8 @@
+# SAOKO Music: la web pública se puede buscar; el panel no.
+User-agent: *
+Allow: /
+Disallow: /panel/
+Disallow: /copiar.html
+Disallow: /gracias.html
+
+Sitemap: https://saokomusic.com/sitemap.xml
