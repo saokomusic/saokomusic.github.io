@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SAOKO Music · App de música gratis para Android</title>
+  <meta name="description" content="SAOKO es la app de música gratis para Android: SAOKO RADIO, SAOKO IA, SAOKARAOKE, Mezcla Perfecta, consola DJ, juegos, letras en vivo y videos.">
+  <meta name="theme-color" content="#0D0C0E">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://saokomusic.com/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://saokomusic.com/#web",
+        "url": "https://saokomusic.com/",
+        "name": "SAOKO Music",
+        "alternateName": ["SAOKO", "saokomusic", "SAOKO Music App"],
+        "inLanguage": "es",
+        "publisher": { "@id": "https://saokomusic.com/#org" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://saokomusic.com/#org",
+        "name": "SAOKO Music",
+        "url": "https://saokomusic.com/",
+        "logo": "https://saokomusic.com/img/favicon-192.png"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "SAOKO Music",
+        "alternateName": "SAOKO",
+        "url": "https://saokomusic.com/",
+        "operatingSystem": "Android",
+        "applicationCategory": "MultimediaApplication",
+        "description": "App de música gratis para Android: SAOKO RADIO, SAOKO IA, SAOKARAOKE, MIX, SAOKO Chat, letras en vivo, videos y transiciones como de DJ.",
+        "image": "https://saokomusic.com/img/og.png",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    ]
+  }
+  </script>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://pagead2.googlesyndication.com https://*.adtrafficquality.google https://www.googletagservices.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self' https://cdn.jsdelivr.net https://api.github.com https://*.supabase.co https://pagead2.googlesyndication.com https://*.adtrafficquality.google https://googleads.g.doubleclick.net; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <script>
+    if (window.top !== window.self) window.top.location = window.self.location;
+  </script>
+  <!-- Google pide el ícono en múltiplos de 48 px (48, 96, 192): así sale el logo en los resultados. -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/img/favicon-96.png">
+  <link rel="icon" type="image/svg+xml" href="img/saoko-icon.svg?v=3">
+  <link rel="icon" type="image/png" sizes="64x64" href="img/saoko-icon.png?v=3">
+  <link rel="apple-touch-icon" href="img/saoko-touch.png?v=3">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SAOKO Music">
+  <meta property="og:locale" content="es_LA">
+  <meta property="og:title" content="SAOKO · Tu música, a tu manera">
+  <meta property="og:description" content="SAOKO RADIO, SAOKO IA, SAOKARAOKE, MIX y SAOKO Chat. Gratis para Android.">
+  <meta property="og:image" content="https://saokomusic.com/img/og.png">
+  <meta property="og:url" content="https://saokomusic.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&icon_names=add,album,android,arrow_back,aspect_ratio,attach_file,auto_awesome,bedtime,block,casino,celebration,chat,check_circle,close,cloud_download,description,devices,download,dynamic_feed,equalizer,fact_check,favorite,graphic_eq,group_add,groups,help,language,library_music,local_fire_department,lock,lyrics,memory,memory_alt,mic,network_check,payments,phone_android,play_circle,playlist_add,radar,radio,redeem,refresh,remove,schedule,sd_card,send,smartphone,support_agent,trending_up,tv,verified,volume_off,volume_up,volunteer_activism,widgets,workspace_premium&display=block" rel="stylesheet">
+  <link rel="preload" as="font" type="font/woff2" href="/web/poppins-extralight.woff2" crossorigin>
+  <style>
+    @font-face { font-family: Poppins; font-weight: 200; font-display: swap; src: url(/web/poppins-extralight.woff2) format("woff2"); }
+    @font-face { font-family: Poppins; font-weight: 400; font-display: swap; src: url(/web/poppins-regular.woff2) format("woff2"); }
+    @font-face { font-family: Poppins; font-weight: 700; font-display: swap; src: url(/web/poppins-bold.woff2) format("woff2"); }
+    /* Los colores de la app: carbón, el fucsia y el lila del logo. Nada se mueve solo. */
+    :root {
+      --bg: #0D0C0E; --bg-2: #1A181C; --card: #211E25; --soft: #17151A; --ink: #fff; --muted: #B3AEBC; --line: rgba(255,255,255,.10);
+      --pink: #FF4FC4; --lime: #A6A3FF; --lila: #A6A3FF; --violet: #7B6CF0; --glow: rgba(166,163,255,.35); --shadow: rgba(0,0,0,.6);
+      --glass: linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.03) 45%, rgba(0,0,0,.16)); --edge: inset 0 1px 0 rgba(255,255,255,.18), inset 0 0 0 1px rgba(255,255,255,.06);
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; color: var(--ink); font: 400 16px/1.6 Poppins, system-ui, sans-serif; overflow-x: hidden;
+      background: radial-gradient(1000px 760px at 92% -60px, rgba(255,0,176,.30), transparent 70%), radial-gradient(900px 760px at -8% 320px, rgba(123,108,240,.28), transparent 70%), var(--bg); background-repeat: no-repeat; }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+    button { font-family: inherit; }
+    :focus-visible { outline: 3px solid var(--lila); outline-offset: 3px; }
+    .wrap { width: min(1160px, 100% - 36px); margin: 0 auto; }
+    h1, h2, h3 { margin: 0; font-weight: 200; letter-spacing: -.03em; line-height: 1.1; text-wrap: balance; }
+    h1 { font-size: clamp(44px, 6.6vw, 90px); line-height: 1.02; }
+    h2 { font-size: clamp(34px, 4.8vw, 58px); }
+    h3 { font-size: clamp(26px, 3vw, 38px); }
+    p { margin: 0; }
+    .grad-text { background: linear-gradient(95deg, #FF00B0, #D97BE0 55%, #A6A3FF); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 700; }
+    .eyebrow { display: block; color: var(--lila); font-weight: 700; font-size: 14px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; padding: 13px 26px; border: 0; border-radius: 99px; font-weight: 700; font-size: 16px; cursor: pointer; text-decoration: none; white-space: nowrap; }
+    .btn-main { color: #17133F; background: linear-gradient(180deg, rgba(255,255,255,.30), transparent 55%, rgba(0,0,0,.12)), var(--lila); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 14px 34px -12px rgba(166,163,255,.7); }
+    .btn-line { color: #fff; background: var(--glass), rgba(33,30,37,.8); box-shadow: var(--edge); }
+    .btn:hover { filter: brightness(1.08); }
+    /* Barra de vidrio, como la de la app */
+    header { position: sticky; top: 12px; z-index: 50; padding-top: 12px; }
+    .nav { display: flex; align-items: center; gap: 10px; height: 64px; padding: 0 9px 0 18px; border-radius: 99px; background: var(--glass), rgba(22,20,25,.94); box-shadow: var(--edge), 0 18px 40px -14px rgba(0,0,0,.8); }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand .badge { width: 34px; height: 34px; color: #fff; } .brand .word { height: 22px; }
+    nav.links { display: flex; gap: 2px; margin: 0 auto; }
+    nav.links a { white-space: nowrap; padding: 9px 13px; border-radius: 99px; text-decoration: none; font-size: 14px; color: var(--muted); }
+    nav.links a:hover { color: #fff; background: rgba(255,255,255,.08); }
+    .nav .btn { min-height: 46px; padding: 9px 18px; font-size: 14px; }
+    /* Teléfonos: marco propio, sin moverse */
+    .phone { position: relative; border-radius: 30px; padding: 6px; background: linear-gradient(150deg, #6B6776, #26232B 30%, #0B0A0D 62%, #514D5C); box-shadow: 0 34px 60px -22px rgba(0,0,0,.85), 0 0 0 1px rgba(0,0,0,.6); }
+    .phone img { width: 100%; border-radius: 25px; }
+    .hero { padding: 56px 0 40px; }
+    .hero-grid { display: grid; grid-template-columns: 1.02fr 1fr; gap: 40px; align-items: center; }
+    .lead { font-size: 19px; color: #D6D2DD; margin: 22px 0 28px; max-width: 520px; }
+    .hero h1 { margin-top: 12px; }
+    .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; color: var(--muted); font-size: 14px; }
+    .hero .meta .icon { font-size: 19px; color: var(--lila); margin-right: 6px; }
+    .trio { display: grid; grid-template-columns: 1fr 1.18fr 1fr; align-items: center; }
+    .trio .c { z-index: 1; margin: 0 -26px; } .trio .l { transform: rotate(-5deg); } .trio .r { transform: rotate(5deg); }
+    section { padding: 64px 0; }
+    .head { max-width: 760px; margin: 0 auto 38px; text-align: center; }
+    .head h2 { margin-top: 6px; } .head p { color: var(--muted); margin-top: 14px; font-size: 17px; }
+    .row { display: grid; grid-auto-flow: column; grid-auto-columns: 218px; gap: 22px; overflow-x: auto; padding: 6px max(18px, calc((100vw - 1160px) / 2)) 40px; scroll-snap-type: x proximity; scrollbar-color: #4a4553 transparent; }
+    .row figure { margin: 0; scroll-snap-align: center; } figcaption { text-align: center; margin-top: 14px; color: var(--muted); font-size: 14px; }
+    .feature { --g: rgba(255,0,176,.30); display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding: 44px; margin-top: 26px; border-radius: 40px; background: radial-gradient(520px 420px at 22% 40%, var(--g), transparent 75%), var(--glass), #17151A; box-shadow: var(--edge); }
+    .g-lila { --g: rgba(123,108,240,.42); } .g-gold { --g: rgba(233,180,74,.28); }
+    .feature.rev { background: radial-gradient(520px 420px at 78% 40%, var(--g), transparent 75%), var(--glass), #17151A; }
+    .feature.rev .shots { order: 2; }
+    .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 480px; width: 100%; margin: 0 auto; }
+    .shots .phone:nth-child(2) { margin-top: 44px; margin-bottom: -44px; } .shots { padding-bottom: 44px; }
+    .txt h2, .txt h3 { margin: 8px 0 14px; } .txt p { color: #CBC6D2; font-size: 17px; max-width: 520px; }
+    .txt .fine { font-size: 13px; color: var(--muted); margin-top: 16px; }
+    .checks { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; } .checks li { display: flex; gap: 10px; }
+    .txt .checks .icon { color: var(--lila); margin-top: 1px; }
+    .ball { display: grid; place-items: center; width: 54px; height: 54px; margin-bottom: 16px; border-radius: 50%; color: var(--lila); background: radial-gradient(circle, rgba(166,163,255,.28), transparent 72%), linear-gradient(#2B2833, #17151C); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
+    .ball .icon { font-size: 28px; }
+    .deck { margin-top: 26px; padding: 44px; border-radius: 40px; background: radial-gradient(800px 420px at 50% 60%, rgba(255,0,176,.26), transparent 75%), var(--glass), #17151A; box-shadow: var(--edge); }
+    .deck .txt { text-align: center; } .deck .ball { margin: 0 auto 16px; } .deck .txt p { max-width: 720px; margin: 0 auto; }
+    .wide { margin: 32px auto 0; padding: 8px; border-radius: 26px; background: linear-gradient(150deg, #6B6776, #26232B 30%, #0B0A0D 62%, #514D5C); box-shadow: 0 34px 60px -22px rgba(0,0,0,.85); } .wide img { width: 100%; border-radius: 19px; }
+    .deck .pair { margin-top: 34px; }
+    .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; } .three { grid-template-columns: repeat(3, 1fr); }
+    .tile { padding: 26px; border-radius: 28px; background: var(--glass), #1A181C; box-shadow: var(--edge); }
+    .tile h3 { font-size: 20px; font-weight: 700; letter-spacing: -.01em; margin-bottom: 6px; } .tile p { color: var(--muted); font-size: 15px; } .tile a { color: var(--lila); }
+    .num { display: block; font-weight: 200; font-size: 58px; line-height: 1; margin-bottom: 14px; color: var(--lila); }
+    .cta { padding: 64px 24px; border-radius: 44px; text-align: center; background: radial-gradient(90% 130% at 50% 0%, #FF00B0, #7B3FD1 55%, #1B1230); box-shadow: inset 0 1px 0 rgba(255,255,255,.35); }
+    .cta img { margin: 0 auto 18px; border-radius: 22px; } .cta p { margin: 12px 0 26px; }
+    footer { padding: 34px 0 110px; color: var(--muted); font-size: 14px; } footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding: 0; overflow: visible; } footer .links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+    #saoko-ref { z-index: 60; }
+    @media (max-width: 1120px) { nav.links { display: none; } .nav .web { margin-left: auto; } .tiles { grid-template-columns: 1fr 1fr; } .three { grid-template-columns: 1fr; } .three { gap: 14px; } }
+    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .hero-txt { text-align: center; } .lead { margin-left: auto; margin-right: auto; } .ctas, .meta { justify-content: center; } .trio { width: 100%; max-width: 560px; margin: 0 auto; } }
+    @media (max-width: 820px) { .feature, .deck { grid-template-columns: 1fr; gap: 26px; padding: 28px 20px; border-radius: 32px; } .feature.rev .shots { order: 0; } .txt h3, .txt h2 { font-size: 30px; } section { padding: 44px 0; } .hero { padding: 34px 0 20px; } }
+    @media (max-width: 480px) { .tiles { grid-template-columns: 1fr; } .shots { gap: 12px; } .phone { border-radius: 22px; padding: 4px; } .phone img { border-radius: 18px; } .row { grid-auto-columns: 176px; gap: 14px; } .ctas .btn { width: 100%; } .nav .web { display: none; } .nav .btn-main { margin-left: auto; } .trio .c { margin: 0 -14px; } .lead { font-size: 17px; } }
+    /* Aparatos sin mucha fuerza o con ahorro de datos: sin sombras grandes */
+    @media (prefers-reduced-data: reduce), (update: slow) { .phone, .wide, .nav { box-shadow: none; } }
+    /* Lo que está más abajo no se dibuja hasta acercarse */
+    #funciones .feature, #mas, #gana, #aparatos, #instalar, #preguntas { content-visibility: auto; contain-intrinsic-size: auto 620px; }
+
+/* ---- Ventana de descarga, ayuda y preguntas ---- */
+.icon { font-family: "Material Symbols Rounded"; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; display: inline-block; vertical-align: middle; }
+.muted { color: var(--muted); }
+.meta .icon { font-size: 18px; color: var(--pink); }
+.checks .icon { color: var(--pink); }
+.faq { max-width: 860px; margin: 0 auto; display: grid; gap: 12px; }
+.faq details { border-radius: 20px; background: var(--card); border: 1px solid var(--line); padding: 18px 22px; }
+.faq summary { cursor: pointer; font-weight: 700; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "add"; font-family: "Material Symbols Rounded"; color: var(--pink); }
+.faq details[open] summary::after { content: "remove"; }
+.faq p { margin: 10px 0 0; color: var(--muted); }
+.faq .vt { display: block; margin-top: 14px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+.faq .vt img { display: block; width: 100%; height: auto; }
+.ad-slot { width: min(970px, 100% - 32px); margin: 8px auto; padding: 8px; border-radius: 18px; text-align: center; background: var(--card); border: 1px solid var(--line); }
+.ad-slot::before { content: "Publicidad"; display: block; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.ad-slot ins { display: block; min-height: 90px; }
+.sheet { position: fixed; inset: 0; z-index: 80; display: grid; place-items: end center; background: rgba(0,0,0,.55); padding: 16px; }
+.sheet[hidden] { display: none; }
+.dl[hidden] { display: none; }
+.sheet-box { width: min(520px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; box-sizing: border-box; background: var(--bg-2); border: 1px solid var(--line); border-radius: 28px; padding: 26px 22px 20px; position: relative;  }
+html.sheet-open, html.sheet-open body { overflow: hidden; }
+.scan-go { display: flex; gap: 8px; align-items: center; justify-content: center; margin-top: 12px; padding: 12px; border-radius: 14px; background: var(--lime); color: #17133F; font-weight: 800; text-decoration: none; }
+.scan-row b { min-width: 0; overflow-wrap: anywhere; }
+.sheet-box h3 { font-size: 28px; margin-bottom: 6px; }
+.sheet-close { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--card); color: var(--ink); cursor: pointer; }
+.dl { display: flex; gap: 14px; align-items: center; text-decoration: none; border-radius: 20px; padding: 16px; margin-top: 12px; border: 1px solid var(--line); background: var(--card); }
+.dl.main { border-color: var(--pink); box-shadow: 0 0 0 1px var(--pink) inset; }
+.dl .icon { font-size: 30px; color: var(--pink); }
+.dl b { display: block; }
+.dl small { color: var(--muted); }
+.dl .size { margin-left: auto; font-weight: 700; white-space: nowrap; }
+.scan-btn { width: 100%; margin-top: 14px; display: flex; gap: 10px; align-items: center; justify-content: center; border: 0; border-radius: 18px; padding: 14px 16px; font-family: inherit; font-weight: 700; font-size: 15px; color: #fff; cursor: pointer; background: linear-gradient(100deg, var(--pink), #7c3aed); }
+.scan-btn .icon { font-size: 22px; }
+.scan-btn[disabled] { opacity: .6; cursor: default; }
+.scan { margin-top: 12px; border: 1px solid var(--line); border-radius: 18px; padding: 14px; background: var(--card); }
+.scan[hidden] { display: none; }
+.scan-bar { height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; margin-bottom: 10px; }
+.scan-bar i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--pink), var(--lime)); transition: width .35s ease; }
+.scan-row { display: flex; gap: 10px; align-items: center; font-size: 14px; padding: 4px 0; opacity: 0; transform: translateY(4px); transition: opacity .3s, transform .3s; }
+.scan-row.on { opacity: 1; transform: none; }
+.scan-row .icon { font-size: 19px; color: var(--pink); }
+.scan-row b { margin-left: auto; text-align: right; }
+.scan-verdict { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.5; }
+.scan-verdict b { color: var(--lime); }
+.dl.pick {  }
+.rec { font: 700 10px Poppins; letter-spacing: .1em; padding: 3px 8px; border-radius: 99px; background: var(--lime); color: #17133F; margin-left: 6px; vertical-align: middle; }
+.chat-fab { position: fixed; right: 20px; bottom: 20px; z-index: 70; width: 64px; height: 64px; border-radius: 50%; border: 0; cursor: pointer; background: var(--pink); box-shadow: 0 14px 34px rgba(255,31,169,.45); display: grid; place-items: center; }
+.chat-fab img { width: 44px; height: 44px; }
+.chat-dim { position: fixed; inset: 0; z-index: 71; background: rgba(6, 3, 12, .45); backdrop-filter: blur(2px); }
+.chat-dim[hidden] { display: none; }
+.chat-panel { position: fixed; right: 20px; bottom: 96px; z-index: 72; width: 400px; max-width: calc(100vw - 32px); height: min(640px, 100dvh - 120px); display: flex; flex-direction: column; border-radius: 24px; overflow: hidden;
+      background: var(--bg-2); border: 1px solid var(--line); box-shadow: 0 30px 80px var(--shadow);  font-family: Poppins, sans-serif; }
+.chat-panel[hidden] { display: none; }
+.chat-panel button, .chat-panel input, .chat-panel textarea, .chat-panel select { font-family: inherit; }
+.chat-head { display: flex; align-items: center; gap: 12px; padding: 16px 16px 14px; background: linear-gradient(120deg, #FF00B0, #7B6CF0); color: #fff; }
+.chat-head .av { width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,.18); display: grid; place-items: center; flex: none; }
+.chat-head .av img { width: 30px; height: 30px; }
+.chat-head b { display: block; font-size: 16px; letter-spacing: -.01em; }
+.chat-head span.st { display: flex; align-items: center; gap: 6px; font-size: 12.5px; opacity: .92; }
+.chat-head span.st i { width: 8px; height: 8px; border-radius: 50%; background: #6CFFA8; display: inline-block; }
+.chat-x { margin-left: auto; width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255,255,255,.18); color: #fff; cursor: pointer; display: grid; place-items: center; flex: none; }
+.chat-tabs { display: flex; gap: 4px; margin: 12px 12px 0; padding: 4px; border-radius: 14px; background: var(--soft); }
+.chat-tabs button { flex: 1; border: 0; border-radius: 10px; padding: 9px 6px; font-weight: 700; font-size: 13.5px; cursor: pointer; background: transparent; color: var(--muted); display: flex; align-items: center; justify-content: center; gap: 6px; }
+.chat-tabs button .icon { font-size: 18px; }
+.chat-tabs button.on { background: var(--bg-2); color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+.chat-case { display: flex; align-items: center; gap: 8px; margin: 10px 12px 0; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+.chat-case b { color: var(--ink); }
+.chat-case .pill { padding: 2px 8px; border-radius: 99px; font-weight: 700; font-size: 11.5px; background: rgba(108,255,168,.16); color: #3FD283; }
+.chat-case .pill.closed { background: var(--soft); color: var(--muted); }
+.chat-case button { margin-left: auto; border: 0; background: none; color: var(--pink); font-weight: 700; font-size: 12.5px; cursor: pointer; padding: 0; }
+.chat-case[hidden] { display: none; }
+.chat-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; }
+.chat-hello { text-align: center; color: var(--muted); font-size: 14px; line-height: 1.45; padding: 6px 8px; }
+.chat-hello img { width: 64px; margin: 4px auto 8px; display: block; }
+.chat-hello b { color: var(--ink); }
+.msg { display: flex; gap: 8px; align-items: flex-end; max-width: 88%; }
+.msg.me { align-self: flex-end; flex-direction: row-reverse; }
+.msg .who { width: 28px; height: 28px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--soft); color: var(--pink); }
+.msg .who img { width: 20px; height: 20px; }
+.msg .who .icon { font-size: 17px; }
+.msg-b { padding: 9px 12px; border-radius: 16px; font-size: 14px; line-height: 1.45; white-space: pre-wrap; word-wrap: break-word; overflow-wrap: anywhere; }
+.msg.me .msg-b { background: var(--pink); color: #fff; border-bottom-right-radius: 6px; }
+.msg.them .msg-b { background: var(--card); border: 1px solid var(--line); border-bottom-left-radius: 6px; }
+.msg-b small { display: block; font-weight: 700; font-size: 11.5px; color: var(--pink); margin-bottom: 2px; }
+.msg-b time { display: block; font-size: 10.5px; opacity: .65; margin-top: 4px; text-align: right; }
+.msg-b a { color: #4DA3FF; }
+.msg.me .msg-b a { color: #fff; text-decoration: underline; }
+.msg-b img.att { display: block; max-width: 100%; border-radius: 10px; margin-top: 6px; }
+.msg-b .file { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; }
+.typing { display: inline-flex; gap: 4px; }
+.typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted);  }
+.typing i:nth-child(2) { animation-delay: .2s; }
+.typing i:nth-child(3) { animation-delay: .4s; }
+.chat-sugs { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 4px; }
+.chat-sugs button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 7px 12px; font-size: 13px; cursor: pointer; }
+.chat-human { align-self: flex-start; margin-left: 36px; border: 1px solid var(--pink); color: var(--pink); background: transparent; border-radius: 999px; padding: 7px 14px; font-weight: 700; font-size: 13px; cursor: pointer; }
+.sup-form { display: flex; flex-direction: column; gap: 10px; }
+.sup-form label { font-size: 12.5px; font-weight: 700; color: var(--muted); display: flex; flex-direction: column; gap: 5px; }
+.sup-form input, .sup-form textarea { width: 100%; box-sizing: border-box; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 12px; padding: 11px 12px; font-size: 14px; font-weight: 500; }
+.sup-form textarea { min-height: 96px; resize: vertical; }
+.sup-form input:focus, .sup-form textarea:focus, .chat-form textarea:focus { outline: 2px solid var(--pink); outline-offset: -1px; border-color: transparent; }
+.topics { display: flex; flex-wrap: wrap; gap: 6px; }
+.topics button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.topics button.on { border-color: var(--pink); background: rgba(255,31,180,.12); color: var(--pink); }
+.sup-file { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.sup-file button { display: inline-flex; align-items: center; gap: 6px; border: 1px dashed var(--line); background: transparent; color: var(--ink); border-radius: 10px; padding: 8px 12px; font-weight: 600; font-size: 13px; cursor: pointer; }
+.sup-send { border: 0; border-radius: 14px; padding: 13px; font-weight: 800; font-size: 15px; color: #fff; cursor: pointer; background: linear-gradient(100deg, var(--pink), #7B6CF0); }
+.sup-send:disabled { opacity: .6; cursor: default; }
+.sup-legal { font-size: 11.5px; color: var(--muted); text-align: center; display: flex; gap: 5px; align-items: center; justify-content: center; }
+.sup-legal .icon { font-size: 14px; }
+.sup-legal a { color: inherit; text-decoration: underline; }
+.chat-form { display: flex; gap: 8px; align-items: flex-end; padding: 10px 12px; border-top: 1px solid var(--line); }
+.chat-form[hidden] { display: none; }
+.chat-form textarea { flex: 1; min-width: 0; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 18px; padding: 11px 14px; font-size: 14px; resize: none; max-height: 120px; }
+.chat-form .send, .chat-form .att-btn { border: 0; border-radius: 50%; width: 42px; height: 42px; flex: none; cursor: pointer; display: grid; place-items: center; }
+.chat-form .send { background: var(--pink); color: #fff; }
+.chat-form .att-btn { background: var(--soft); color: var(--ink); }
+.chat-form .att-btn[hidden] { display: none; }
+.chat-note { font-size: 12.5px; color: var(--muted); padding: 0 14px 4px; min-height: 0; }
+.chat-note:empty { display: none; }
+.chat-note.err { color: #FF6B8B; }
+@media (max-width: 600px) { .chat-panel { inset: 0; right: 0; bottom: 0; width: 100%; max-width: none; height: 100dvh; border-radius: 0; border: 0; padding-bottom: env(safe-area-inset-bottom); } .chat-head { padding-top: calc(14px + env(safe-area-inset-top)); } .chat-open .chat-fab { display: none; } .chat-form textarea, .sup-form input, .sup-form textarea { font-size: 16px; } }
+  </style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="mmGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset="1" stop-color="#F2A516"/></linearGradient>
+      <linearGradient id="mmGoldD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9A21A"/><stop offset="1" stop-color="#B86E05"/></linearGradient>
+      <linearGradient id="mmGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D8FF6B"/><stop offset="1" stop-color="#3FB950"/></linearGradient>
+      <linearGradient id="mmPink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5CD6"/><stop offset="1" stop-color="#8E5BFF"/></linearGradient>
+      <linearGradient id="mmBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6FE3FF"/><stop offset="1" stop-color="#3A6BFF"/></linearGradient>
+      <linearGradient id="mmOrange" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC15C"/><stop offset="1" stop-color="#FF5A3C"/></linearGradient>
+      <linearGradient id="mmViolet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C29BFF"/><stop offset="1" stop-color="#6A3DF0"/></linearGradient>
+      <linearGradient id="mmDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A2A5C"/><stop offset="1" stop-color="#170F2A"/></linearGradient>
+      <symbol id="mm-coin" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="url(#mmGoldD)"/><circle cx="32" cy="30" r="27" fill="url(#mmGold)"/><circle cx="32" cy="30" r="20" fill="none" stroke="#E39A12" stroke-width="2.5"/><text x="32" y="40" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="900" font-size="28" fill="#B86E05">$</text></symbol>
+      <symbol id="mm-bill" viewBox="0 0 64 64"><rect x="4" y="16" width="56" height="32" rx="6" fill="url(#mmGreen)"/><rect x="9" y="21" width="46" height="22" rx="4" fill="none" stroke="#1E7A34" stroke-width="2" stroke-dasharray="3 3"/><circle cx="32" cy="32" r="9" fill="#E9FFB8"/><text x="32" y="37.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="900" font-size="15" fill="#1E7A34">$</text></symbol>
+    </defs>
+  </svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="saoko-badge" viewBox="0 0 590 566"><path fill-rule="evenodd" d="M274.5,559.9C267.4,558.5 254.1,552 247,546.5C243.8,544 237.1,538.3 232.4,533.9C217.4,520 207.2,513.6 188.3,506.1C174.1,500.5 157.6,496.6 132.5,493C121.2,491.3 107.4,486.7 100.4,482.2C97.2,480.1 92,475.6 88.9,472.1C78.7,460.9 74.2,448.4 72,426C69.8,402.9 66.3,389.2 57.6,370.5C51.3,357 42.1,343.5 31,331.5C15.5,314.7 10.1,305 7,287.8C4.6,275.2 8.3,257.5 15.7,245.3C17.8,241.8 22.2,236 25.6,232.3C39.1,217.2 46.4,206.3 55.2,188.1C61.9,174.3 66.2,161.4 70,143.4C74.7,121.1 81.9,107.6 95.5,95.2C110,81.9 121.1,77.3 149.8,72.4C178.5,67.5 190.1,64.2 209.5,55.1C222.6,48.9 233.2,42 248.7,29.4C268.7,13.4 281.7,7.3 298.6,6.3C319.8,5 335.2,11 355.5,28.4C385.6,54.3 413.6,66.3 453.5,70.5C473.6,72.6 481.1,74.3 490.8,79C504.6,85.7 514.5,95.4 521.5,109.2C526.5,118.8 528.8,128.5 530.1,144C531.4,161.5 533.6,175.7 536.1,182.7C540.5,195.7 551.4,212.8 563.8,226.2C579,242.8 584.5,255.5 584.3,274C584.3,282.5 583.8,286 581.7,292.5C576.7,307.7 573.1,312.4 548.4,336C532.5,351.3 521.9,367.8 516,386.5C514.4,391.7 513.6,398 512.9,411C511.6,433.6 509.9,442.5 505,452.5C499.8,463.2 493.6,470.8 484.8,477.4C470.2,488.3 457.6,492.9 430.5,497.5C392.4,503.9 376,511.1 347.6,533.8C327.7,549.7 321.1,553.7 307.5,558C299.4,560.5 282.5,561.5 274.5,559.9ZM263.5,437.7C294.7,427.4 320,399.2 326.6,367.3C329.4,354.1 328.1,332.1 323.1,308C319.5,290.6 309.8,253 304.1,234.6C302.9,230.8 302,227.2 302,226.4C302,224.8 310.4,220.7 357.5,199.3C373.7,191.9 393.5,182.8 393.8,182.5C394,182.4 391.3,172.6 387.9,160.9C384.5,149.1 381.5,138.5 381.2,137.2C381,135.9 380.2,134.6 379.5,134.4C378.8,134.1 373.3,135.7 367.4,138C361.4,140.3 346.8,145.7 335,150.1C323.2,154.5 307.2,160.5 299.5,163.4C291.8,166.4 280.9,170.4 275.2,172.5C269.6,174.5 265,176.7 265,177.3C265,177.9 267.7,186.7 270.9,196.9C290.6,258.8 300,293.2 305.4,323.8C306.4,329.2 306.4,331.3 305.6,331.5C305,331.7 298.3,332.8 290.7,334C257.7,339.2 233.8,348.9 218.3,363.3C205.9,374.8 199.9,387.5 199.9,402C199.8,418.8 210,433.2 225.9,438.7C235.2,442 251.8,441.5 263.5,437.7ZM221.9,335.4C223.8,330.1 229.3,324.5 235.1,322L240.2,319.9L234.4,317.1C227.4,313.7 224.8,311.2 221.9,304.6L219.8,299.7L217.9,303.9C214.8,311 212.2,313.7 205.9,316.9L199.9,319.9L205,322.1C210.7,324.5 215.3,329.3 217.6,335.1C218.5,337.2 219.5,339 219.9,339C220.3,339 221.2,337.4 221.9,335.4ZM276,325.5C276,323.5 281.7,317.2 285.3,315.3L288.3,313.8L285.2,312.3C281.1,310.3 277.1,306.3 276.4,303.3C275.6,300.1 274.8,300.5 272.5,305.3C271,308.2 269.2,310 266.3,311.5C262,313.6 260.9,315 263.5,315C265.6,315 274,323.3 274,325.3C274,326.2 274.4,327 275,327C275.6,327 276,326.3 276,325.5ZM250,308.4C250,305.2 255.6,295.7 259.4,292.4C261.6,290.5 265.6,288.2 268.2,287.2C270.9,286.3 273,285.2 273,284.9C273,284.5 271.5,283.7 269.8,282.9C260.7,279.3 253.5,271.6 250.8,262.8C249.7,259.2 248,257.6 248,260.2C248,263.2 242,273.8 238.9,276.4C237,278 232.9,280.6 229.6,282.1L223.8,284.9L230.1,287.8C233.6,289.4 238,292.2 239.9,294.1C243.1,297.3 248,306.1 248,308.8C248,309.4 248.4,310 249,310C249.6,310 250,309.3 250,308.4Z"/></symbol>
+  <symbol id="saoko-word" viewBox="593 124 1368 345"><path fill-rule="evenodd" d="M685.5,463C655.5,460.8 634.7,457.7 607.6,451.3L596.8,448.8L597.4,443.6C597.7,440.7 599.6,422.6 601.5,403.4C603.4,384.2 606.1,358.6 607.5,346.5C608.8,334.4 610.2,321.2 610.6,317.2C611,313.3 611.5,310 611.8,310C612.1,310 615,311.7 618.4,313.9C650.1,333.9 687.2,346.9 724.2,350.9C739.7,352.6 744.4,352.4 747.6,349.7C751,346.7 751.1,342.4 747.8,339.5C745.8,337.8 742.5,337.1 729.4,335.6C667.3,328.6 634.7,313 619.6,283.1C614.2,272.5 612.6,264.2 612.7,246C612.7,231.6 613,228.3 615.3,219.9C625.4,181.8 656.1,156.3 706.1,144.5C725.9,139.9 739.4,138.6 766,138.6C797.7,138.6 826.8,141.9 859.4,149.1C871.3,151.7 898.4,159 900.1,160C901.5,160.9 901.2,164.3 894.4,220.5C889.2,263.3 887.2,279.2 886.7,279.6C886.5,279.8 883,278.5 878.9,276.6C855,265.7 820.2,258.6 783.2,257.3C768.5,256.8 766.8,256.9 765,258.5C760.4,262.6 764,270 770.5,270C777.5,270 813.8,274.1 824.2,276C850.8,281 875.6,293.4 886.9,307.2C894.2,316.2 902,334.5 902,342.7C902,345.9 903.3,345.5 904.9,341.8C907.3,336.4 919.3,324.8 927.8,319.7C947.3,307.9 973.3,302.7 1010.4,303.1C1030.1,303.4 1030.3,303.3 1032.1,301.1C1034.6,298 1034.5,295.7 1031.5,292.2C1027.6,287.6 1021.5,286.5 1000,286.6C985.6,286.6 978.6,287.1 968.5,288.9C953.6,291.5 933.9,297.7 919.7,304.3C914.4,306.8 910,308.6 910,308.2C910,307.8 908.9,291.8 907.5,272.5C906.1,253.3 905,235.5 905,232.9L905,228.4L924.2,222.2C985.5,202.5 1038.8,198.9 1080.8,211.6C1094.6,215.8 1102.5,219.3 1112,225.4C1130.9,237.6 1140.2,252.4 1142.5,273.5L1143.3,280.5L1145.5,274C1150.8,258.7 1156.2,249.9 1166.9,238.7C1187.1,217.6 1218.4,205.7 1260.7,203C1292.2,201 1325,205.9 1347.5,216C1364.2,223.5 1378.6,236.8 1386.3,251.8C1391.5,261.9 1392.6,265.1 1394.9,276.5C1396.5,284.7 1396.6,282.5 1396.2,206.5L1395.7,128L1462.9,128L1530,128L1530,135.8C1530,160.3 1527.9,241.5 1527,252.5C1525.4,271.1 1523.1,295.1 1522.5,297.8C1522.2,299 1522.4,300 1522.8,300C1523.3,300 1526.1,291.6 1528.9,281.2C1531.8,270.9 1537.7,250.1 1542.1,235C1546.5,219.9 1550.4,206.7 1550.6,205.8C1551.1,204.1 1554.9,204 1612.7,204L1674.2,204L1673.6,206.5C1673.2,207.9 1670.1,215.2 1666.6,222.8C1663.1,230.3 1660.4,236.7 1660.7,236.9C1660.9,237.2 1662.9,235.5 1665.3,233.3C1675.2,223.7 1694.2,213.6 1713,208.1C1732.2,202.3 1745.9,200.6 1772,200.6C1796.8,200.5 1806.6,201.5 1825.3,205.6C1856.4,212.4 1879.5,224.9 1893.6,242.7C1903.1,254.5 1907.3,264.7 1911.2,284.8C1913.3,295.7 1913.5,299.2 1913.5,334C1913.5,374 1913.1,378.5 1907.8,395C1895.3,434.1 1858.5,457.1 1798.5,463.1C1783.6,464.6 1745.3,463.7 1732,461.6C1706.4,457.5 1683.5,448.3 1666.8,435.3C1663.6,432.9 1661,431.1 1661,431.4C1661,431.6 1663.5,437.5 1666.5,444.5C1669.5,451.4 1672,457.5 1672,458C1672,458.6 1649.1,459 1609.7,459L1547.3,459L1540.7,432.2C1537.1,417.5 1532.1,396.7 1529.5,386C1527,375.3 1524.5,365.6 1524,364.5C1523.4,363.2 1523.1,379.9 1523.3,410.5L1523.5,458.5L1460,458.5L1396.5,458.5L1396.9,424.2C1397.1,405.4 1397.1,390 1396.8,390C1396.5,390 1395.5,393.3 1394.5,397.2C1389.6,417.9 1373.2,437.6 1352.4,447.9C1330.7,458.7 1302.9,464 1268.6,464C1224.5,464 1194.7,456.7 1170.4,439.8C1157.3,430.8 1148.6,419.7 1143.3,405.1L1140.9,398.5L1141.4,424C1141.7,438.1 1142.3,451.7 1142.6,454.3L1143.3,459L1091.4,458.8L1039.5,458.5L1038.3,448.5C1037.7,443 1037.1,435 1037.1,430.8C1037,426.5 1036.7,423 1036.2,423C1035.8,423 1034.4,425.7 1033.2,429C1026.6,446 1010.2,458.4 989.1,462.4C979.6,464.2 957.8,464.5 948.3,463C926.3,459.4 909.3,447.7 901,430.7C898.9,426.2 896.8,421.3 896.5,419.8L895.8,417L888.2,424.1C868.9,442.1 823.6,456.8 771,462.1C757,463.5 700.6,464.1 685.5,463ZM1024.6,396.9L1027.5,393.9L1027.8,376.7C1028,361 1027.9,359.2 1026.1,356.3C1021.7,349.3 1010.4,349.7 1006.8,357C1005.3,359.9 1005,363.2 1005,375.7C1005,384 1005.4,392 1005.9,393.3C1007.7,398 1010.9,400 1016.5,400C1020.9,400 1022,399.6 1024.6,396.9ZM1278.2,374.1L1281.5,371.2L1281.8,339.8C1282,322.6 1281.9,307.6 1281.6,306.4C1280.8,303.3 1276.4,299.3 1273,298.6C1268.4,297.7 1262.9,300 1260.3,303.9C1258,307.3 1258,307.6 1258,338.7L1258,370.2L1261.4,373.6C1264.4,376.6 1265.4,377 1269.9,377C1274.1,377 1275.5,376.5 1278.2,374.1ZM1778,375.5C1783.8,372.5 1784,371.1 1784,337.3C1784,308.5 1783.9,306.3 1782,303.3C1780.7,301.1 1778.9,299.8 1776.1,299C1770.9,297.6 1767.9,298.4 1764.4,302.1L1761.5,305.1L1761.2,336.3C1760.9,370.3 1761.1,371.9 1766.4,375.1C1770.2,377.4 1774.1,377.5 1778,375.5ZM1635.3,347.2C1634.8,324.2 1635.5,307.3 1637.6,289.1C1638.1,285 1637.2,286.3 1628.2,303C1622.8,313.2 1617.5,322.9 1616.5,324.6L1614.7,327.6L1620.3,339.8C1623.5,346.5 1626,352.3 1626,352.6C1626,353.4 1635.2,373 1635.6,373C1635.7,373 1635.6,361.4 1635.3,347.2ZM1921.7,238.6C1913.5,235.6 1908.2,229.8 1905.5,220.7C1901.9,208.2 1908.1,195.6 1920.4,190.5C1925.2,188.5 1935.6,188.4 1940.3,190.3C1945.3,192.4 1952,198.8 1954.1,203.5C1956.7,209.2 1956.6,219.1 1953.9,224.7C1948.2,236.6 1933.7,242.8 1921.7,238.6ZM1939.5,235.1C1944.3,232.9 1950.2,226.8 1952,222.3C1952.7,220.3 1953.1,216.4 1952.8,212.5C1952.5,207.3 1951.8,205.2 1949.4,201.8C1943.6,193.5 1935.4,190 1926.1,191.9C1919.3,193.3 1914.8,196.2 1911,201.9C1903,213.7 1908.1,229.3 1922,235.7C1925.9,237.5 1935,237.2 1939.5,235.1ZM1922.7,225.3C1922.3,225 1922,219.6 1922,213.3L1922,202L1928.8,202C1934.2,202 1936,202.4 1937.3,203.8C1939.9,206.7 1939.5,211.5 1936.4,213.9L1933.8,215.9L1936.9,221C1941.1,227.8 1938.3,227.8 1934,220.9C1931.3,216.7 1930.3,215.9 1928.1,216.2C1926.7,216.4 1925.5,217.2 1925.4,218C1925.3,218.8 1925.2,221 1925.2,222.8C1925,225.9 1924.1,226.8 1922.7,225.3ZM1933.8,212.4C1936.3,210.7 1936.7,206.8 1934.6,205.1C1933.8,204.4 1931.4,204 1929.3,204.2C1925.8,204.5 1925.5,204.8 1925.2,207.8C1925,209.7 1925.1,211.8 1925.4,212.6C1926.1,214.5 1931,214.4 1933.8,212.4Z"/></symbol>
+</svg>
+
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#" aria-label="SAOKO">
+      <svg class="badge" fill="currentColor" aria-hidden="true"><use href="#saoko-badge"/></svg>
+      <svg class="word" fill="currentColor" aria-hidden="true" style="aspect-ratio:3.965;width:auto"><use href="#saoko-word"/></svg>
+    </a>
+    <nav class="links" aria-label="Secciones">
+      <a href="#reproductores">Reproductores</a>
+      <a href="#funciones">Funciones</a>
+      <a href="#gana">Make Money</a>
+      <a href="#instalar">Instalar</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="btn btn-line web" href="/web/">SAOKO Web</a>
+    <button class="btn btn-main js-dl-open" type="button"><span class="icon">download</span><span class="txt">Descargar</span></button>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-txt">
+        <span class="eyebrow">SAOKO 1.2 ya está aquí</span>
+        <h1>Tu música,<br><span class="grad-text">a tu manera.</span></h1>
+        <p class="lead">Radio con locutor, una IA a la que le hablas, karaoke, mezclas de DJ, juegos y diez reproductores distintos. Todo en una app gratis para Android.</p>
+        <div class="ctas">
+          <button class="btn btn-main js-dl-open" type="button"><span class="icon">download</span>Descargar SAOKO gratis</button>
+          <a class="btn btn-line" href="/web/">Escuchar en el navegador</a>
+        </div>
+        <div class="meta">
+          <span><span class="icon">verified</span><b id="version">SAOKO 1.2</b></span>
+          <span><span class="icon">sd_card</span><span id="size">54 MB · 23 dic 2026</span></span>
+          <span><span class="icon">workspace_premium</span>1 mes gratis con tu Cuenta SAOKO</span>
+        </div>
+      </div>
+      <div class="trio"><div class="phone l"><img src="img/app/radio-360.webp" srcset="img/app/radio-360.webp 360w, img/app/radio-640.webp 640w" sizes="(max-width: 720px) 34vw, 230px" width="640" height="1268" alt="SAOKO RADIO" loading="lazy" decoding="async"></div><div class="phone c"><img src="img/app/inicio-360.webp" srcset="img/app/inicio-360.webp 360w, img/app/inicio-640.webp 640w" sizes="(max-width: 720px) 42vw, 280px" width="640" height="1268" alt="Inicio de SAOKO" fetchpriority="high" decoding="async"></div><div class="phone r"><img src="img/app/reproductor-aurora-360.webp" srcset="img/app/reproductor-aurora-360.webp 360w, img/app/reproductor-aurora-640.webp 640w" sizes="(max-width: 720px) 34vw, 230px" width="640" height="1268" alt="Reproductor Aurora" loading="lazy" decoding="async"></div></div>
+    </div>
+  </div>
+
+  <section id="reproductores">
+    <div class="wrap head"><span class="eyebrow">Reproductores</span><h2>El que va contigo hoy.</h2><p>Vinilo, casete, cómic, onda… Elige el diseño y tu mini reproductor cambia también.</p></div>
+    <div class="row" tabindex="0" aria-label="Diseños del reproductor"><figure><div class="phone "><img src="img/app/reproductor-aurora-360.webp" srcset="img/app/reproductor-aurora-360.webp 360w, img/app/reproductor-aurora-640.webp 640w" sizes="230px" width="640" height="1268" alt="Reproductor Aurora de SAOKO" loading="lazy" decoding="async"></div><figcaption>Aurora</figcaption></figure><figure><div class="phone "><img src="img/app/reproductor-vinilo-360.webp" srcset="img/app/reproductor-vinilo-360.webp 360w, img/app/reproductor-vinilo-640.webp 640w" sizes="230px" width="640" height="1268" alt="Reproductor Vinilo de SAOKO" loading="lazy" decoding="async"></div><figcaption>Vinilo</figcaption></figure><figure><div class="phone "><img src="img/app/reproductor-comic-360.webp" srcset="img/app/reproductor-comic-360.webp 360w, img/app/reproductor-comic-640.webp 640w" sizes="230px" width="640" height="1268" alt="Reproductor Cómic de SAOKO" loading="lazy" decoding="async"></div><figcaption>Cómic</figcaption></figure><figure><div class="phone "><img src="img/app/reproductor-cristal-360.webp" srcset="img/app/reproductor-cristal-360.webp 360w, img/app/reproductor-cristal-640.webp 640w" sizes="230px" width="640" height="1268" alt="Reproductor Cristal de SAOKO" loading="lazy" decoding="async"></div><figcaption>Cristal</figcaption></figure><figure><div class="phone "><img src="img/app/reproductor-onda-360.webp" srcset="img/app/reproductor-onda-360.webp 360w, img/app/reproductor-onda-640.webp 640w" sizes="230px" width="640" height="1268" alt="Reproductor Onda de SAOKO" loading="lazy" decoding="async"></div><figcaption>Onda</figcaption></figure><figure><div class="phone "><img src="img/app/reproductor-amiguito-360.webp" srcset="img/app/reproductor-amiguito-360.webp 360w, img/app/reproductor-amiguito-640.webp 640w" sizes="230px" width="640" height="1268" alt="Reproductor Amiguito de SAOKO" loading="lazy" decoding="async"></div><figcaption>Amiguito</figcaption></figure><figure><div class="phone "><img src="img/app/reproductor-retro-360.webp" srcset="img/app/reproductor-retro-360.webp 360w, img/app/reproductor-retro-640.webp 640w" sizes="230px" width="640" height="1268" alt="Reproductor Retro LCD de SAOKO" loading="lazy" decoding="async"></div><figcaption>Retro LCD</figcaption></figure><figure><div class="phone "><img src="img/app/reproductor-pastel-360.webp" srcset="img/app/reproductor-pastel-360.webp 360w, img/app/reproductor-pastel-640.webp 640w" sizes="230px" width="640" height="1268" alt="Reproductor Pastel de SAOKO" loading="lazy" decoding="async"></div><figcaption>Pastel</figcaption></figure></div>
+  </section>
+
+  <section id="funciones">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Todo en una app</span><h2>Así es SAOKO por dentro.</h2></div>
+      <article class="feature  g-pink" id="radio">
+        <div class="shots n2"><div class="phone "><img src="img/app/radio-360.webp" srcset="img/app/radio-360.webp 360w, img/app/radio-640.webp 640w" sizes="(max-width: 720px) 62vw, 270px" width="640" height="1268" alt="SAOKO RADIO: emisoras por género" loading="lazy" decoding="async"></div><div class="phone "><img src="img/app/radio-mundo-360.webp" srcset="img/app/radio-mundo-360.webp 360w, img/app/radio-mundo-640.webp 640w" sizes="(max-width: 720px) 62vw, 270px" width="640" height="1268" alt="El planeta con las radios en vivo del mundo" loading="lazy" decoding="async"></div></div>
+        <div class="txt"><span class="ball"><span class="icon">radio</span></span><span class="eyebrow">SAOKO RADIO</span><h3>Radio con locutor, como en el auto.</h3><p>Emisoras por género que nunca se acaban, con un locutor que presenta las canciones. Y en “Del mundo” giras el planeta y escuchas radios en vivo de otros países.</p><ul class="checks"><li><span class="icon">check_circle</span>Transiciones de radio entre canción y canción</li><li><span class="icon">check_circle</span>Emisoras en vivo de todo el mundo</li></ul></div>
+      </article>
+      <article class="feature rev g-lila" id="karaoke">
+        <div class="shots n2"><div class="phone "><img src="img/app/saokaraoke-360.webp" srcset="img/app/saokaraoke-360.webp 360w, img/app/saokaraoke-640.webp 640w" sizes="(max-width: 720px) 62vw, 270px" width="640" height="1268" alt="SAOKARAOKE: elige una canción para cantar" loading="lazy" decoding="async"></div><div class="phone "><img src="img/app/letra-360.webp" srcset="img/app/letra-360.webp 360w, img/app/letra-640.webp 640w" sizes="(max-width: 720px) 62vw, 270px" width="640" height="1268" alt="La letra en vivo dentro del reproductor" loading="lazy" decoding="async"></div></div>
+        <div class="txt"><span class="ball"><span class="icon">mic</span></span><span class="eyebrow">SAOKARAOKE</span><h3>El micrófono es tuyo.</h3><p>Quita la voz de una canción y canta con la letra en pantalla, palabra por palabra.</p><ul class="checks"><li><span class="icon">check_circle</span>Karaokes de YouTube gratis</li><li><span class="icon">check_circle</span>Letra sincronizada por la IA de SAOKO</li><li><span class="icon">check_circle</span>Solo instrumental, con coros o solo voz</li></ul></div>
+      </article>
+      <article class="feature  g-pink" id="ia">
+        <div class="shots n2"><div class="phone "><img src="img/app/saoko-ia-360.webp" srcset="img/app/saoko-ia-360.webp 360w, img/app/saoko-ia-640.webp 640w" sizes="(max-width: 720px) 62vw, 270px" width="640" height="1268" alt="Ajustes de SAOKO IA" loading="lazy" decoding="async"></div><div class="phone "><img src="img/app/reconocer-360.webp" srcset="img/app/reconocer-360.webp 360w, img/app/reconocer-640.webp 640w" sizes="(max-width: 720px) 62vw, 270px" width="640" height="1268" alt="SAOKO escuchando para reconocer una canción" loading="lazy" decoding="async"></div></div>
+        <div class="txt"><span class="ball"><span class="icon">auto_awesome</span></span><span class="eyebrow">SAOKO IA</span><h3>Pídele música con tu voz.</h3><p>Di “SAOKO, pon algo para entrenar” y la busca por ti. ¿No sabes cómo se llama lo que suena? Acerca el teléfono o tararéala.</p><ul class="checks"><li><span class="icon">check_circle</span>Reconoce canciones que suenan cerca</li><li><span class="icon">check_circle</span>Búsqueda por voz</li><li><span class="icon">check_circle</span>Tú eliges la voz y el nombre de tu IA</li></ul></div>
+      </article>
+      <article class="feature rev g-lila" id="mezcla">
+        <div class="shots n2"><div class="phone "><img src="img/app/mezcla-perfecta-360.webp" srcset="img/app/mezcla-perfecta-360.webp 360w, img/app/mezcla-perfecta-640.webp 640w" sizes="(max-width: 720px) 62vw, 270px" width="640" height="1268" alt="Mezcla Perfecta: voz, música y bajo de dos canciones" loading="lazy" decoding="async"></div><div class="phone "><img src="img/app/curva-transicion-360.webp" srcset="img/app/curva-transicion-360.webp 360w, img/app/curva-transicion-640.webp 640w" sizes="(max-width: 720px) 62vw, 270px" width="640" height="1268" alt="La curva de la transición" loading="lazy" decoding="async"></div></div>
+        <div class="txt"><span class="ball"><span class="icon">equalizer</span></span><span class="eyebrow">Mezcla Perfecta</span><h3>Una canción se convierte en la siguiente.</h3><p>SAOKO escucha el ritmo y pasa la voz, la música y los bajos por separado, como un DJ. También puedes elegir tú el efecto, la curva y los segundos.</p><ul class="checks"><li><span class="icon">check_circle</span>Sigue el ritmo (BPM) de las dos canciones</li><li><span class="icon">check_circle</span>Transiciones con vista previa</li></ul></div>
+      </article>
+
+      <article class="deck" id="dj">
+        <div class="txt"><span class="ball"><span class="icon">album</span></span><span class="eyebrow">Consola DJ</span><h3>Dos platos en tu bolsillo.</h3><p>Pon el teléfono de lado y mezcla: velocidad, SYNC, ecualizador, efectos y puntos de entrada. ¿Prefieres mirar? SAOKO DJ IA mezcla sola entre 1000 géneros, y en MIX armas tu propia mezcla de hasta 4 canciones.</p></div>
+        <div class="wide"><img src="img/app/consola-dj-700.webp" srcset="img/app/consola-dj-700.webp 700w, img/app/consola-dj-1200.webp 1200w" sizes="(max-width: 1000px) 92vw, 1040px" width="1200" height="561" alt="Consola DJ de SAOKO con dos platos" loading="lazy" decoding="async"></div>
+        <div class="shots n2 pair"><div class="phone "><img src="img/app/dj-ia-360.webp" srcset="img/app/dj-ia-360.webp 360w, img/app/dj-ia-640.webp 640w" sizes="(max-width: 720px) 62vw, 270px" width="640" height="1268" alt="SAOKO DJ IA: 1000 géneros" loading="lazy" decoding="async"></div><div class="phone "><img src="img/app/mix-360.webp" srcset="img/app/mix-360.webp 360w, img/app/mix-640.webp 640w" sizes="(max-width: 720px) 62vw, 270px" width="640" height="1268" alt="MIX: crea tu mezcla" loading="lazy" decoding="async"></div></div>
+      </article>
+      <article class="feature  g-pink" id="juegos">
+        <div class="shots n2"><div class="phone "><img src="img/app/juegos-360.webp" srcset="img/app/juegos-360.webp 360w, img/app/juegos-640.webp 640w" sizes="(max-width: 720px) 62vw, 270px" width="640" height="1268" alt="Juegos SAOKO" loading="lazy" decoding="async"></div><div class="phone "><img src="img/app/cartas-360.webp" srcset="img/app/cartas-360.webp 360w, img/app/cartas-640.webp 640w" sizes="(max-width: 720px) 62vw, 270px" width="640" height="1268" alt="Una carta SAOKO antes de darle la vuelta" loading="lazy" decoding="async"></div></div>
+        <div class="txt"><span class="ball"><span class="icon">casino</span></span><span class="eyebrow">Juegos SAOKO</span><h3>Escucha, abre sobres y colecciona.</h3><p>Por escuchar música recibes sobres con cartas de artistas. Completa tu álbum, descubre canciones y busca tesoros.</p><ul class="checks"><li><span class="icon">check_circle</span>Cartas de comunes a legendarias</li><li><span class="icon">check_circle</span>Descubridor, predicciones y más</li></ul></div>
+      </article>
+      <article class="feature rev g-lila" id="biblioteca">
+        <div class="shots n2"><div class="phone "><img src="img/app/biblioteca-360.webp" srcset="img/app/biblioteca-360.webp 360w, img/app/biblioteca-640.webp 640w" sizes="(max-width: 720px) 62vw, 270px" width="640" height="1191" alt="Tu biblioteca" loading="lazy" decoding="async"></div><div class="phone "><img src="img/app/importar-listas-360.webp" srcset="img/app/importar-listas-360.webp 360w, img/app/importar-listas-640.webp 640w" sizes="(max-width: 720px) 62vw, 270px" width="640" height="1268" alt="Importar listas de otras apps" loading="lazy" decoding="async"></div></div>
+        <div class="txt"><span class="ball"><span class="icon">library_music</span></span><span class="eyebrow">Tu biblioteca</span><h3>Trae tus listas y quédate con todo.</h3><p>Tus me gusta, listas, artistas y descargas en un solo lugar. Y tus listas de otras apps, pegando el enlace.</p><ul class="checks"><li><span class="icon">check_circle</span>Desde YouTube Music, Spotify, Apple Music y Amazon Music</li><li><span class="icon">check_circle</span>La música de tu teléfono, tarjeta SD o USB</li><li><span class="icon">check_circle</span>Descargas para escuchar sin internet</li></ul></div>
+      </article>
+      <article class="feature  g-pink" id="juntos">
+        <div class="shots n2"><div class="phone "><img src="img/app/escuchar-juntos-360.webp" srcset="img/app/escuchar-juntos-360.webp 360w, img/app/escuchar-juntos-640.webp 640w" sizes="(max-width: 720px) 62vw, 270px" width="640" height="1268" alt="Escuchar juntos: crear o unirse a una sala" loading="lazy" decoding="async"></div><div class="phone "><img src="img/app/tu-telefono-360.webp" srcset="img/app/tu-telefono-360.webp 360w, img/app/tu-telefono-640.webp 640w" sizes="(max-width: 720px) 62vw, 270px" width="640" height="1268" alt="Funciones de Tu teléfono" loading="lazy" decoding="async"></div></div>
+        <div class="txt"><span class="ball"><span class="icon">groups</span></span><span class="eyebrow">Escuchar juntos</span><h3>La misma canción, al mismo tiempo.</h3><p>Crea una sala, comparte el código y todos oyen lo mismo. Y en “Tu teléfono”: varios celulares sonando como uno solo, alarma con música y tu propia emisora.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <div class="ad-slot" aria-label="Publicidad" hidden></div>
+
+  <section id="mas">
+    <div class="wrap"><div class="head"><span class="eyebrow">Y hay más</span><h2>Pequeños detalles que se notan.</h2></div><div class="tiles"><div class="tile"><span class="ball"><span class="icon">dynamic_feed</span></span><h3>Feed y SAOCHAT</h3><p>Publica fotos, videos y audios, y habla con otros fans. MAYA lo cuida.</p></div><div class="tile"><span class="ball"><span class="icon">play_circle</span></span><h3>Audio o video</h3><p>Pasa de la canción a su videoclip sin cortar la música.</p></div><div class="tile"><span class="ball"><span class="icon">celebration</span></span><h3>Recap</h3><p>Tu año en canciones, con edición de Navidad y Fin de Año.</p></div><div class="tile"><span class="ball"><span class="icon">widgets</span></span><h3>Widgets</h3><p>Controla la música y lee la letra sin abrir la app.</p></div><div class="tile"><span class="ball"><span class="icon">graphic_eq</span></span><h3>Ecualizador</h3><p>Graves, medios y agudos a tu gusto, y salida exacta por DAC USB.</p></div><div class="tile"><span class="ball"><span class="icon">bedtime</span></span><h3>Temporizador</h3><p>La música se apaga sola cuando te duermes.</p></div><div class="tile"><span class="ball"><span class="icon">local_fire_department</span></span><h3>Rachas y Tokens</h3><p>Cuida tu racha de días y gana medallas.</p></div><div class="tile"><span class="ball"><span class="icon">volunteer_activism</span></span><h3>SAOKO Foundation</h3><p>Ayuda gratis viendo anuncios cortos.</p></div></div></div>
+  </section>
+
+  <section id="gana">
+    <div class="wrap">
+      <article class="feature g-gold">
+        <div class="shots n2"><div class="phone "><img src="img/app/make-money-360.webp" srcset="img/app/make-money-360.webp 360w, img/app/make-money-640.webp 640w" sizes="(max-width: 720px) 62vw, 270px" width="640" height="1268" alt="Make Money: tu meta de hoy" loading="lazy" decoding="async"></div><div class="phone "><img src="img/app/minijuegos-360.webp" srcset="img/app/minijuegos-360.webp 360w, img/app/minijuegos-640.webp 640w" sizes="(max-width: 720px) 62vw, 270px" width="640" height="1268" alt="Minijuegos de Make Money" loading="lazy" decoding="async"></div></div>
+        <div class="txt"><span class="ball"><span class="icon">payments</span></span><span class="eyebrow">Make Money</span><h2>Gana mientras juegas.</h2><p>Con tu cuenta puedes ganar saldo dentro de la app. Sale de lo que los anunciantes y las empresas le pagan a SAOKO, y lo usas en Tokens, en un plan o lo retiras a PayPal desde $5.</p>
+          <ul class="checks"><li><span class="icon">check_circle</span>Anuncios cortos o con recompensa: tú eliges</li><li><span class="icon">check_circle</span>Encuestas y ofertas: recibes el 50 % de lo que paga la empresa</li><li><span class="icon">check_circle</span>Invita: el 20 % de lo que tus amigos paguen durante 12 meses</li><li><span class="icon">check_circle</span>Minijuegos, tareas y rachas para subir de nivel</li></ul>
+          <p class="fine">Lo que se gana depende de tu país y de los anuncios disponibles. SAOKO no promete montos fijos.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="aparatos">
+    <div class="wrap"><div class="head"><span class="eyebrow">En todos lados</span><h2>Una SAOKO para cada aparato.</h2></div>
+      <div class="tiles three">
+        <div class="tile"><span class="ball"><span class="icon">smartphone</span></span><h3>Teléfonos y tablets</h3><p>Android 8.0 o superior. La versión ligera pesa menos en teléfonos recientes.</p></div>
+        <div class="tile"><span class="ball"><span class="icon">tv</span></span><h3>Smart TV, TV Box y auto</h3><p>SAOKO TV y Radio: más liviana y se maneja con el control remoto.</p></div>
+        <div class="tile"><span class="ball"><span class="icon">language</span></span><h3>En el navegador</h3><p>SAOKO Web para escuchar en la computadora, con tus listas y me gusta. <a href="/web/">Abrirla</a></p></div>
+      </div></div>
+  </section>
+
+  <section id="instalar">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">En 1 minuto</span><h2>Instalar es así de fácil.</h2></div>
+      <div class="tiles three">
+        <div class="tile step"><b class="num">1</b><h3>Descarga</h3><p>Toca “Descargar SAOKO” desde tu teléfono. Si no sabes cuál, elige la Universal.</p></div>
+        <div class="tile step"><b class="num">2</b><h3>Abre el archivo</h3><p>Si Android pregunta, permite instalar desde tu navegador. Si sale Play Protect: “Más detalles” → “Instalar de todas formas”.</p></div>
+        <div class="tile step"><b class="num">3</b><h3>Dale play</h3><p>Crea tu Cuenta SAOKO (o entra con YouTube Music o Spotify) y recibe 1 mes gratis, sin anuncios.</p></div>
+      </div>
+      <p class="muted" id="desktopNote" hidden style="text-align:center;margin-top:18px">Estás en una computadora: abre esta página en tu teléfono Android para instalar SAOKO.</p>
+    </div>
+  </section>
+
+  <section id="preguntas">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Preguntas</span><h2>Lo que más nos preguntan.</h2></div>
+      <div class="faq">
+        <details><summary>¿SAOKO es gratis?</summary><p>Sí. En SAOKO Gratis ves <b>un anuncio corto al día</b> (lo puedes saltar en unos segundos) y la app es tuya por 24 horas. Con un plan, o con el <b>mes gratis</b> que recibes al crear tu Cuenta SAOKO (o al entrar con YouTube Music o Spotify), no hay anuncios y desbloqueas todo.</p></details>
+        <details><summary>¿En qué idiomas está SAOKO?</summary><p>En español, inglés, chino, japonés, coreano, francés, alemán, portugués, italiano, ruso, árabe, hindi, turco, indonesio, vietnamita, tailandés, polaco, neerlandés y ucraniano. Se cambia en Ajustes › Contenido › Idioma de la app.</p></details>
+        <details><summary>¿Cómo ayudo a SAOKO Foundation?</summary><p>En SAOKO Foundation toca “¿Cómo ayudo GRATIS?” y mira anuncios rápidos: cada uno suma a la fundación y a la tabla de quienes más ayudan. No te cuesta nada.</p></details>
+        <details><summary>¿Cuál APK descargo?</summary><p>En el teléfono, la <b>Universal</b> (funciona en todos, Samsung incluido). La <b>ligera</b> pesa menos, pero solo sirve en teléfonos recientes de 64 bits. En <b>Smart TV, TV Box o radio del auto</b>, descarga <b>SAOKO TV y Radio</b>: es la versión liviana y rápida para esos aparatos.</p></details>
+        <details><summary>¿Cómo se actualiza?</summary><p>La app te avisa sola cuando hay una versión nueva y se instala encima, sin perder tu música ni tus listas.</p></details>
+        <details><summary>¿Funciona en TV o en el auto?</summary><p>Sí. Para Smart TV, TV Box y radios Android del auto está <b>SAOKO TV y Radio</b>, una versión liviana que va rápida en esos aparatos. También puedes enviar tu música a un Chromecast.</p></details>
+        <details><summary>¿SAOKO tiene virus o malware?</summary><p><b>No. SAOKO es seguro.</b> No tiene virus, ni malware, ni nada que espíe tu teléfono. Lo revisamos en <b>VirusTotal</b>, que analiza el archivo con 67 antivirus a la vez (Avast, AhnLab, Alibaba y muchos más), y <b>ninguno encontró nada</b>: 0 de 67.</p><p>Si Android te muestra un aviso al instalar, es normal: aparece con cualquier app que no se descarga de Google Play. Descarga SAOKO solo desde esta página.</p><a class="vt" href="https://www.virustotal.com/gui/file/c12e7f5fd0c0019d5f74adea6729c596a37e4e8ebcbc17fe4ce518a0dde096ee" target="_blank" rel="noopener"><img src="img/virustotal.webp" alt="Análisis de VirusTotal de SAOKO-universal.apk: ningún antivirus lo marcó como malicioso (0 de 67)" width="1280" height="605" loading="lazy"></a><p style="font-size:14px">Toca la imagen para ver el análisis completo en VirusTotal.</p></details>
+        <details><summary>¿Puedo escribirles sin tener cuenta?</summary><p>Sí. Toca la estrella de abajo, entra a “Servicio al cliente” y deja tu correo: te respondemos ahí mismo.</p></details>
+      </div>
+    
+    </div>
+  </section>
+
+  <div class="ad-slot" aria-label="Publicidad" hidden></div>
+
+  <section>
+    <div class="wrap"><div class="cta"><img src="img/favicon-192.png" width="84" height="84" alt="" loading="lazy"><h2>Dale play a SAOKO.</h2><p>Gratis para Android 8.0 o superior.</p><button class="btn btn-main js-dl-open" type="button"><span class="icon">download</span>Descargar SAOKO</button></div></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <div class="links"><a href="privacidad.html">Privacidad</a><a href="terminos.html">Términos</a><a href="derechos.html">Derechos de autor</a><a href="#" class="js-chat" data-tab="support">Servicio al cliente</a></div>
+    <div>© 2026 SAOKO Music Project · Creado por MAYA®</div>
+  </div>
+</footer>
+
+<!-- Hoja de descarga: los dos APK con la recomendación -->
+<div class="sheet" id="dlSheet" hidden>
+  <div class="sheet-box" role="dialog" aria-modal="true" aria-labelledby="dlTitle">
+    <button class="sheet-close" type="button" data-close aria-label="Cerrar"><span class="icon">close</span></button>
+    <h3 id="dlTitle">Descargar SAOKO</h3>
+    <p class="muted" style="margin:0">¿No sabes cuál? Escanea tu aparato y te decimos cuál te conviene, o elige la <b>Universal</b>: funciona en todos.</p>
+    <button class="scan-btn" id="scanBtn" type="button"><span class="icon">radar</span>Escanear para recomendar la mejor opción de descarga</button>
+    <div class="scan" id="scanBox" hidden aria-live="polite">
+      <div class="scan-bar"><i id="scanBar"></i></div>
+      <div id="scanRows"></div>
+      <div class="scan-verdict" id="scanVerdict" hidden></div>
+    </div>
+    <div id="dlList">
+    <a class="dl main js-download" data-kind="uni" href="https://github.com/saokomusic/saokomusic.github.io/releases/latest/download/SAOKO-universal.apk">
+      <span class="icon">devices</span>
+      <span><b>SAOKO Universal <span class="rec">RECOMENDADA</span></b><small>Todos los teléfonos (Samsung incluido) y tablets.</small></span>
+      <span class="size js-size-uni"></span>
+    </a>
+    <a class="dl js-arm" data-kind="arm" href="https://github.com/saokomusic/saokomusic.github.io/releases/latest/download/SAOKO-arm64.apk">
+      <span class="icon">smartphone</span>
+      <span><b>SAOKO ligera</b><small>Más liviana, solo teléfonos recientes de 64 bits. Si no se instala, usa la Universal.</small></span>
+      <span class="size js-size-arm"></span>
+    </a>
+    <a class="dl js-tv" data-kind="tv" hidden href="https://github.com/saokomusic/saokomusic.github.io/releases/latest/download/SAOKO-TV.apk">
+      <span class="icon">tv</span>
+      <span><b>SAOKO TV y Radio</b><small>Smart TV, TV Box y radios Android del auto: versión liviana y rápida para esos aparatos.</small></span>
+      <span class="size js-size-tv"></span>
+    </a>
+    </div>
+    <p class="muted" style="margin:14px 0 0;font-size:12.5px">Android 8.0 o superior. Si aparece “Instalación bloqueada” en Samsung, apaga Ajustes › Seguridad y privacidad › Auto Blocker.</p>
+  </div>
+</div>
+
+<!-- SAOKO Asistente y Servicio al cliente: la X lo cierra; tocar fuera también -->
+<button class="chat-fab" id="chatFab" type="button" aria-label="Abrir ayuda de SAOKO"><img src="img/saoko-star.webp" alt=""></button>
+<div class="chat-dim" id="chatDim" hidden></div>
+<div class="chat-panel" id="chatPanel" hidden role="dialog" aria-modal="true" aria-label="Ayuda de SAOKO">
+  <div class="chat-head">
+    <div class="av"><img src="img/saoko-star.webp" alt=""></div>
+    <div><b id="chatTitle">Ayuda de SAOKO</b><span class="st" id="chatStatus"><i></i>Respondemos en menos de 24 horas</span></div>
+    <button class="chat-x" id="chatMin" type="button" aria-label="Cerrar"><span class="icon">close</span></button>
+  </div>
+  <div class="chat-tabs" role="tablist">
+    <button type="button" role="tab" data-tab="help" class="on"><span class="icon">auto_awesome</span>SAOKO Asistente</button>
+    <button type="button" role="tab" data-tab="support"><span class="icon">support_agent</span>Servicio al cliente</button>
+  </div>
+  <div class="chat-case" id="chatCase" hidden><span>Caso <b id="caseId"></b></span><span class="pill" id="caseState">Abierto</span><button type="button" id="caseNew">Nueva consulta</button></div>
+  <div class="chat-body" id="chatBody" aria-live="polite"></div>
+  <div class="chat-note" id="chatNote"></div>
+  <form class="chat-form" id="chatForm">
+    <button type="button" class="att-btn" id="chatAttach" aria-label="Adjuntar captura o archivo" hidden><span class="icon">attach_file</span></button>
+    <textarea id="chatInput" rows="1" maxlength="1500" placeholder="Escribe tu pregunta…" aria-label="Mensaje"></textarea>
+    <button type="submit" class="send" aria-label="Enviar"><span class="icon">send</span></button>
+  </form>
+  <input type="file" id="chatFile" accept="image/jpeg,image/png,image/webp,application/pdf,.txt,.doc,.docx" hidden>
+</div>
+
+
+
+
+<!-- Invitación de SAOKO: Make Money (?ref=CODIGO): muestra el código para ponerlo en la app. -->
+<div id="saoko-ref" hidden style="position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:520px;margin:0 auto;background:#0e2a1c;color:#fff;border:1px solid #ffd54f;border-radius:18px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.4);font:14px/1.4 system-ui,sans-serif">
+  <b style="color:#ffd54f">Te invitaron a SAOKO</b><br>
+  Descarga SAOKO, entra con tu cuenta y en <b>Ajustes › Make Money</b> pon el código
+  <b id="saoko-ref-code" style="font-size:18px;color:#ffd54f"></b>
+  <button id="saoko-ref-copy" style="margin-left:8px;background:#ffd54f;border:0;border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer">Copiar</button>
+</div>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var head = document.getElementById("top");
+    function solid() { head.classList.toggle("solid", window.scrollY > 40); }
+    window.addEventListener("scroll", solid, { passive: true }); solid();
+
+    // ---------- Última versión (número, peso y enlaces directos) desde GitHub ----------
+    var REPO = "saokomusic/saokomusic.github.io";
+    function mb(b) { return (b / 1048576).toFixed(0) + " MB"; }
+    function api() { return fetch("https://api.github.com/repos/" + REPO + "/releases/latest").then(function (r) { return r.ok ? r.json() : null; }); }
+    fetch("latest.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : api(); }, api).then(function (rel) {
+      if (!rel) return;
+      var shown = (rel.name || "").match(/\d+\.\d+(\.\d+)?/);
+      if (shown) document.getElementById("version").textContent = "SAOKO " + shown[0];
+      var assets = rel.assets || [];
+      var arm = assets.find(function (a) { return /arm64/i.test(a.name); });
+      var uni = assets.find(function (a) { return /universal/i.test(a.name); });
+      var tv = assets.find(function (a) { return /SAOKO-TV/i.test(a.name); });
+      // SAOKO TV aparece apenas la versión publicada lo trae.
+      if (tv) { document.querySelectorAll(".js-tv").forEach(function (a) { a.href = tv.browser_download_url; a.hidden = false; }); document.querySelectorAll(".js-size-tv").forEach(function (e) { e.textContent = mb(tv.size); }); }
+      if (arm) { document.querySelectorAll(".js-arm").forEach(function (a) { a.href = arm.browser_download_url; }); document.querySelectorAll(".js-size-arm").forEach(function (e) { e.textContent = mb(arm.size); }); }
+      if (uni) {
+        document.querySelectorAll(".js-download").forEach(function (a) { a.href = uni.browser_download_url; });
+        document.querySelectorAll(".js-size-uni").forEach(function (e) { e.textContent = mb(uni.size); });
+        document.getElementById("size").textContent = mb(uni.size) + " · " + new Date(rel.launched_at || rel.published_at).toLocaleDateString("es", { day: "numeric", month: "short", year: "numeric" });
+      }
+    }).catch(function () {});
+    if (!/android/i.test(navigator.userAgent)) document.getElementById("desktopNote").hidden = false;
+
+    // ---------- Detector de dispositivos: recomienda el APK que mejor le va a este aparato ----------
+    // Todo se analiza AQUÍ, en el navegador: no se envía nada a ningún servidor.
+    // Junta varias pistas (navegador, procesador, gráficos, memoria, pantalla) y da la
+    // recomendación con su nivel de certeza; si algo no se puede saber, elige lo seguro.
+    (function () {
+      var btn = document.getElementById("scanBtn");
+      if (!btn) return;
+      var box = document.getElementById("scanBox"), rows = document.getElementById("scanRows");
+      var bar = document.getElementById("scanBar"), verdict = document.getElementById("scanVerdict");
+      function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+      function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+      // Marcas por el inicio del modelo (lo que Android pone en el navegador).
+      var BRANDS = [
+        [/^SM-|^GT-|^SC-|^SCV|samsung/i, "Samsung"], [/^(MAR|ELE|VOG|ANE|POT|STK|JNY|JKM|DUB|AMN|MRD|NOH|LIO|CDY|YAL|BLA|ALP|EML|CLT|HMA|LYA|INE|FIG|LLD|VNE|DRA|ART|PPA|JAT|MED|NAM|CET)-/i, "Huawei / Honor"],
+        [/^(M2|2[0-4]\d{6}|Redmi|POCO|Mi )/i, "Xiaomi / Redmi / POCO"], [/^(CPH|RMX|PB|PC|PD|PE|PF|PG|PH|OPPO)/i, "OPPO / realme"], [/^(V2|vivo)/i, "vivo"],
+        [/^(moto|XT)/i, "Motorola"], [/^(Infinix|X6\d{2})/i, "Infinix"], [/^(TECNO|K[A-Z]\d|C[A-Z]\d|BE\d|CK\d|LH\d)/i, "TECNO"], [/^(itel|[A-Z]\d{4}[A-Z]?$)/i, "itel"],
+        [/^(Pixel)/i, "Google Pixel"], [/^(LM-|LG)/i, "LG"], [/^(Nokia|TA-)/i, "Nokia"], [/^(ZTE|Blade)/i, "ZTE"], [/^(Lenovo|TB-)/i, "Lenovo"], [/^(NE|LE|GM|HD|KB|IN|CPH24|DE)\d{4}/i, "OnePlus"],
+        [/^(AFT|KF)/i, "Amazon Fire"], [/^(BRAVIA|Philips|TCL|Hisense|Smart TV|MiBOX|SHIELD|Chromecast|TV)/i, "TV"],
+      ];
+
+      function gpu() {
+        try {
+          var c = document.createElement("canvas"), g = c.getContext("webgl") || c.getContext("experimental-webgl");
+          if (!g) return "";
+          var i = g.getExtension("WEBGL_debug_renderer_info");
+          return i ? String(g.getParameter(i.UNMASKED_RENDERER_WEBGL) || "") : String(g.getParameter(g.RENDERER) || "");
+        } catch (e) { return ""; }
+      }
+
+      async function facts() {
+        var ua = navigator.userAgent || "", plat = navigator.platform || "";
+        var f = { ua: ua, android: /android/i.test(ua), ios: /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1) };
+        var m = ua.match(/Android\s+([\d.]+)/i);
+        f.androidVer = m ? parseFloat(m[1]) : null;
+        var mm = ua.match(/Android[^;]*;\s*(?:[a-z]{2}[-_][a-z]{2};\s*)?([^;)]+?)(?:\s+Build\/|\))/i);
+        f.model = mm && !/^K$/.test(mm[1].trim()) ? mm[1].trim() : "";
+        // Pistas de 64 bits: el nombre de la plataforma y el navegador.
+        f.bits = null; f.bitsSure = false;
+        if (/aarch64|arm64|x86_64/i.test(plat + " " + ua)) { f.bits = 64; f.bitsSure = true; }
+        else if (/armv7|armv6|i686|x86(?!_64)/i.test(plat)) { f.bits = 32; }
+        else if (/armv8l/i.test(plat)) { f.bits = 64; } // navegador de 32 bits en un procesador de 64
+        if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+          try {
+            var h = await navigator.userAgentData.getHighEntropyValues(["model", "platformVersion", "bitness", "architecture", "formFactors"]);
+            if (h.model) f.model = h.model;
+            if (f.android && h.platformVersion) f.androidVer = parseFloat(h.platformVersion) || f.androidVer;
+            if (h.bitness === "64") { f.bits = 64; f.bitsSure = true; }
+            if (h.formFactors && h.formFactors.length) f.forms = h.formFactors.join(",");
+          } catch (e) {}
+        }
+        f.ram = navigator.deviceMemory || null;      // el navegador redondea (0.5, 1, 2, 4, 8)
+        f.cores = navigator.hardwareConcurrency || null;
+        f.gpu = gpu();
+        // Gráficos modernos (Mali-G, Adreno 5xx+, PowerVR GE/BXM, Xclipse, Immortalis) = procesador de 64 bits.
+        if (!f.bitsSure && /Mali-G\d|Adreno \(TM\) [5-9]\d\d|Adreno[^0-9]*[5-9]\d\d|PowerVR (Rogue )?(GE|BXM|GM)|Xclipse|Immortalis|Maleoon/i.test(f.gpu)) { f.bits = 64; f.gpuSays64 = true; }
+        if (!f.bits && f.android && f.androidVer >= 10 && (f.cores || 0) >= 8) f.bits = 64; // casi todos desde 2019
+        f.touch = navigator.maxTouchPoints > 0;
+        var sw = screen.width * (window.devicePixelRatio || 1), sh = screen.height * (window.devicePixelRatio || 1);
+        f.screen = Math.round(Math.min(sw, sh)) + " × " + Math.round(Math.max(sw, sh));
+        f.brand = "";
+        for (var i = 0; i < BRANDS.length; i++) if (BRANDS[i][0].test(f.model)) { f.brand = BRANDS[i][1]; break; }
+        if (!f.brand && /huawei|honor/i.test(ua)) f.brand = "Huawei / Honor";
+        if (!f.brand && /samsungbrowser/i.test(ua)) f.brand = "Samsung";
+        f.tv = /\b(SMART-?TV|Android TV|GoogleTV|HbbTV|NetCast|Web0S|AFTB|AFTS|AFTT|AFTM|BRAVIA|MiBOX|SHIELD|Chromecast|\bTV\b)/i.test(ua) || f.brand === "TV" ||
+          /tv/i.test(f.forms || "") || (f.android && !f.touch && Math.max(sw, sh) >= 1280);
+        f.car = /automotive|headunit|\bcar\b/i.test(ua + " " + (f.forms || ""));
+        f.tablet = f.android && !f.tv && Math.min(screen.width, screen.height) >= 600;
+        f.net = navigator.connection && navigator.connection.effectiveType ? navigator.connection.effectiveType.toUpperCase() : "";
+        f.saveData = !!(navigator.connection && navigator.connection.saveData);
+        return f;
+      }
+
+      function decide(f) {
+        if (f.ios) return { kind: null, sure: true, text: "Estás en un <b>iPhone o iPad</b>. SAOKO es para <b>Android</b> (teléfonos, tablets, Smart TV y radios del auto). Abre esta página en un aparato Android para descargarla." };
+        if (!f.android) return { kind: "uni", sure: true, text: "Estás en una <b>computadora</b>. SAOKO se instala en Android: descarga la <b>Universal</b> y pásala al teléfono, o mejor abre esta página desde el teléfono y vuelve a escanear." };
+        if (f.androidVer && f.androidVer < 8) return { kind: null, sure: true, text: "Tu aparato tiene <b>Android " + f.androidVer + "</b>. SAOKO necesita <b>Android 8.0 o superior</b>, así que no se podrá instalar aquí." };
+        if (f.tv || f.car) return { kind: "tv", sure: true, text: "Detectamos " + (f.car ? "una <b>radio Android de auto</b>" : "una <b>Smart TV o TV Box</b>") + ". Te conviene <b>SAOKO TV y Radio</b>: más liviana, se maneja con el control y abre el reproductor grande." };
+        var low = (f.ram && f.ram <= 2) || (f.cores && f.cores <= 4 && (!f.ram || f.ram <= 3));
+        var lite = low ? " Como tiene poca memoria, SAOKO activará solo el modo liviano para ir fluida." : "";
+        // La ligera solo trae el código de 64 bits: pesa menos y abre más rápido. Solo se
+        // recomienda cuando estamos seguros (o casi) de que el procesador es de 64 bits.
+        if (f.bits === 64 && (f.bitsSure || f.gpuSays64) && !low)
+          return { kind: "arm", sure: true, text: "Tu " + (f.tablet ? "tablet" : "teléfono") + (f.brand ? " <b>" + esc(f.brand) + "</b>" : "") + " tiene procesador de <b>64 bits</b>: la <b>ligera</b> pesa menos y abre más rápido. Si por algo no se instala, usa la Universal." };
+        if (f.bits === 64 && !low)
+          return { kind: "arm", sure: false, text: "Tu " + (f.tablet ? "tablet" : "teléfono") + (f.brand ? " <b>" + esc(f.brand) + "</b>" : "") + " es casi seguro de <b>64 bits</b>: te recomendamos la <b>ligera</b>. Si Android dice que no es compatible, instala la Universal." };
+        if (f.bits === 32) return { kind: "uni", sure: true, text: "Tu teléfono usa <b>32 bits</b>: la que funciona es la <b>Universal</b>." + lite };
+        return { kind: "uni", sure: false, text: "Tu navegador no deja saber el procesador, así que va la <b>Universal</b>: funciona con seguridad en cualquier Android." + lite };
+      }
+
+      function pick(kind) {
+        var listEl = document.getElementById("dlList");
+        listEl.querySelectorAll(".dl").forEach(function (a) {
+          var on = a.dataset.kind === kind;
+          a.classList.toggle("main", on);
+          a.classList.remove("pick");
+          var rec = a.querySelector(".rec");
+          if (rec && !on) rec.remove();
+          if (on) {
+            if (!a.querySelector(".rec")) a.querySelector("b").insertAdjacentHTML("beforeend", ' <span class="rec">RECOMENDADA</span>');
+            a.hidden = false;
+            listEl.insertBefore(a, listEl.firstChild);
+            void a.offsetWidth; a.classList.add("pick");
+          }
+        });
+      }
+
+      btn.addEventListener("click", async function () {
+        btn.disabled = true;
+        btn.innerHTML = '<span class="icon">radar</span>Analizando tu aparato…';
+        box.hidden = false; verdict.hidden = true; rows.innerHTML = ""; bar.style.width = "0";
+        var f = await facts();
+        var kindName = f.ios ? "iPhone / iPad" : f.tv ? "Smart TV / TV Box" : f.car ? "Radio de auto" : f.android ? (f.tablet ? "Tablet Android" : "Teléfono Android") : "Computadora";
+        var list = [
+          ["devices", "Aparato", kindName],
+          ["phone_android", "Marca y modelo", (f.brand ? f.brand + (f.model ? " · " : "") : "") + (f.model || (f.android && !f.brand ? "Tu navegador no lo comparte" : "")) || "—"],
+          ["android", "Sistema", f.android ? "Android " + (f.androidVer || "") : f.ios ? "iOS" : "Escritorio"],
+          ["memory", "Procesador", (f.bits ? f.bits + " bits" + (f.bitsSure ? "" : " (probable)") : "Sin datos") + (f.cores ? " · " + f.cores + " núcleos" : "")],
+          ["memory_alt", "Memoria RAM", f.ram ? (f.ram >= 8 ? "8 GB o más" : "Unos " + f.ram + " GB") : "Sin datos"],
+        ];
+        if (f.gpu) {
+          var g = f.gpu, ang = g.match(/^ANGLE \(([^,]*),\s*([^,]*)/);
+          if (ang) g = ang[2] || ang[1];
+          g = g.replace(/\((R|TM)\)/g, "").replace(/\s*\(0x[0-9a-f]+\)|\s*Direct3D.*|\s*OpenGL.*|\s*vs_\d.*/gi, "").trim();
+          list.push(["aspect_ratio", "Gráficos", g.slice(0, 30)]);
+        }
+        list.push(["aspect_ratio", "Pantalla", f.screen]);
+        if (f.net) list.push(["network_check", "Conexión", f.net + (f.saveData ? " · ahorro de datos" : "")]);
+        for (var i = 0; i < list.length; i++) {
+          var r = document.createElement("div");
+          r.className = "scan-row";
+          r.innerHTML = '<span class="icon">' + list[i][0] + "</span>" + esc(list[i][1]) + "<b>" + esc(list[i][2]) + "</b>";
+          rows.appendChild(r);
+          await wait(220);
+          r.classList.add("on");
+          bar.style.width = Math.round(((i + 1) / list.length) * 100) + "%";
+        }
+        await wait(250);
+        var d = decide(f);
+        var link = d.kind ? document.querySelector('#dlList .dl[data-kind="' + d.kind + '"]') : null;
+        verdict.innerHTML = '<span class="icon" style="font-size:18px;vertical-align:-3px;color:var(--lime)">' + (d.sure ? "verified" : "help") + "</span> " + d.text +
+          (link && !link.hidden ? '<a class="scan-go" href="' + link.href + '"><span class="icon">download</span>Descargar la recomendada</a>' : "");
+        verdict.hidden = false;
+        if (d.kind) pick(d.kind);
+        verdict.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        btn.disabled = false;
+        btn.innerHTML = '<span class="icon">refresh</span>Volver a escanear';
+      });
+    })();
+
+    // ---------- Banners de anuncios (Google AdSense; se activan con los secretos ADSENSE_*) ----------
+    var AD_CLIENT = "__ADSENSE_CLIENT__", AD_SLOT = "__ADSENSE_SLOT__";
+    if (/^ca-pub-\d+$/.test(AD_CLIENT) && /^\d+$/.test(AD_SLOT)) {
+      // (El script de AdSense ya va en el <head>, lo pone el flujo de la web.)
+      document.querySelectorAll(".ad-slot").forEach(function (box) {
+        var ins = document.createElement("ins");
+        ins.className = "adsbygoogle";
+        ins.setAttribute("data-ad-client", AD_CLIENT); ins.setAttribute("data-ad-slot", AD_SLOT);
+        ins.setAttribute("data-ad-format", "horizontal"); ins.setAttribute("data-full-width-responsive", "true");
+        box.appendChild(ins); box.hidden = false;
+        try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+      });
+    }
+
+    // ---------- Claro / oscuro ----------
+    // ---------- Hoja de descarga ----------
+    var sheet = document.getElementById("dlSheet");
+    function sheetShow(on) { sheet.hidden = !on; document.documentElement.classList.toggle("sheet-open", on); }
+    document.querySelectorAll(".js-dl-open").forEach(function (b) { b.onclick = function () { sheetShow(true); }; });
+    sheet.onclick = function (e) { if (e.target === sheet || e.target.closest("[data-close]")) sheetShow(false); };
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !sheet.hidden) sheetShow(false); });
+
+    // ---------- SAOKO Asistente y Servicio al cliente ----------
+    var API = "https://vzgpgvxjppfhrvdxwrvp.supabase.co/functions/v1/", KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ6Z3BndnhqcHBmaHJ2ZHh3cnZwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMxMTcwMTEsImV4cCI6MjEwODY5MzAxMX0.r6-gqhFfqeXkBgRQpqoJzv9zXYagfIIfaeMbiCbRFMY";
+    var $ = function (id) { return document.getElementById(id); };
+    var fab = $("chatFab"), panel = $("chatPanel"), dim = $("chatDim"), body = $("chatBody"), form = $("chatForm"), input = $("chatInput");
+    var note = $("chatNote"), caseBox = $("chatCase"), attachBtn = $("chatAttach"), fileInput = $("chatFile");
+    var tab = "help", helpHistory = [], supTimer = null, draft = null, pendingFile = null, topic = "", lastCount = -1;
+    var TOPICS = ["Mi cuenta", "Pagos y planes", "Tokens", "Instalar o actualizar", "Un error en la app", "Otro tema"];
+    function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+    function call(fn, data) {
+      return fetch(API + fn, { method: "POST", headers: { "content-type": "application/json", apikey: KEY, authorization: "Bearer " + KEY }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.message || "No se pudo conectar. Revisa tu internet e intenta otra vez."); return j; }); });
+    }
+    function say(text, err) { note.textContent = text || ""; note.classList.toggle("err", !!err); }
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    function linkify(node, text) {
+      var re = /(https?:\/\/[^\s]+)/g, last = 0, m;
+      while ((m = re.exec(text))) {
+        node.appendChild(document.createTextNode(text.slice(last, m.index)));
+        var a = el("a", null, m[1]); a.href = m[1]; a.target = "_blank"; a.rel = "noopener"; node.appendChild(a);
+        last = m.index + m[1].length;
+      }
+      node.appendChild(document.createTextNode(text.slice(last)));
+    }
+    function hhmm(d) { return d.toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit" }); }
+    function dayLabel(d) {
+      var t = new Date(); var y = new Date(Date.now() - 864e5);
+      if (d.toDateString() === t.toDateString()) return "Hoy";
+      if (d.toDateString() === y.toDateString()) return "Ayer";
+      return d.toLocaleDateString("es", { day: "numeric", month: "long" });
+    }
+    /** Un mensaje: mine = de la persona; who = "team" | "maya" | "ai". */
+    function bubble(text, mine, opt) {
+      opt = opt || {};
+      var row = el("div", "msg " + (mine ? "me" : "them"));
+      if (!mine) {
+        var w = el("div", "who");
+        if (opt.who === "team") w.innerHTML = '<span class="icon">support_agent</span>';
+        else w.innerHTML = '<img src="img/saoko-star.webp" alt="">';
+        row.appendChild(w);
+      }
+      var b = el("div", "msg-b");
+      if (opt.label) b.appendChild(el("small", null, opt.label));
+      var t = el("span"); linkify(t, text); b.appendChild(t);
+      if (opt.time) b.appendChild(el("time", null, hhmm(opt.time)));
+      row.appendChild(b);
+      body.appendChild(row); body.scrollTop = body.scrollHeight;
+      return t;
+    }
+    function typing() {
+      var row = el("div", "msg them"); var w = el("div", "who"); w.innerHTML = '<img src="img/saoko-star.webp" alt="">'; row.appendChild(w);
+      var b = el("div", "msg-b"); b.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>'; row.appendChild(b);
+      body.appendChild(row); body.scrollTop = body.scrollHeight; return row;
+    }
+
+    // ----- SAOKO Asistente (IA) -----
+    function helpView() {
+      var h = el("div", "chat-hello");
+      h.innerHTML = '<img src="img/saoko-star.webp" alt=""><div><b>Hola, soy SAOKO Asistente.</b><br>Respondo al momento cualquier duda sobre la app, los planes o tu cuenta.</div>';
+      body.appendChild(h);
+      if (!helpHistory.length) {
+        var s = el("div", "chat-sugs");
+        ["¿Cómo instalo SAOKO?", "¿Qué incluye cada plan?", "¿Cómo gano Tokens gratis?", "¿Cómo uso SAOKARAOKE?"].forEach(function (q) {
+          var b = el("button", null, q); b.type = "button"; b.onclick = function () { ask(q); }; s.appendChild(b);
+        });
+        body.appendChild(s);
+      }
+      helpHistory.forEach(function (t) { bubble(t.text, t.role === "user", t.role === "user" ? {} : { label: "SAOKO Asistente" }); });
+      input.placeholder = "Escribe tu pregunta…"; form.hidden = false; attachBtn.hidden = true; caseBox.hidden = true;
+    }
+    function ask(q) {
+      q = q.trim(); if (!q) return;
+      var sugs = body.querySelector(".chat-sugs"); if (sugs) sugs.remove();
+      var hist = helpHistory.slice(-10);
+      helpHistory.push({ role: "user", text: q });
+      bubble(q, true);
+      var wait = typing();
+      call("help", { text: q, history: hist, lang: (navigator.language || "es").slice(0, 2) }).then(function (r) {
+        wait.remove();
+        helpHistory.push({ role: "assistant", text: r.answer });
+        bubble(r.answer, false, { label: "SAOKO Asistente" });
+        if (r.support) {
+          var b = el("button", "chat-human", "Hablar con una persona del equipo"); b.type = "button";
+          b.onclick = function () { setTab("support"); }; body.appendChild(b); body.scrollTop = body.scrollHeight;
+        }
+      }).catch(function (e) { wait.remove(); say(e.message, true); });
+    }
+
+    // ----- Servicio al cliente (personas del equipo) -----
+    function supportView() {
+      var token = store("saoko-support");
+      attachBtn.hidden = false;
+      if (token) { form.hidden = false; input.placeholder = "Escribe tu mensaje…"; loadSupport(true); return; }
+      // Sin conversación: formulario para empezar.
+      form.hidden = true; caseBox.hidden = true;
+      var h = el("div", "chat-hello");
+      h.innerHTML = '<div><b>Habla con el equipo de SAOKO</b><br>Cuéntanos qué pasa y una persona te responde aquí mismo, en menos de 24 horas.</div>';
+      body.appendChild(h);
+      var f = el("form", "sup-form"); f.noValidate = true;
+      f.innerHTML =
+        '<label>Tu nombre<input id="supName" autocomplete="name" maxlength="60" placeholder="Opcional"></label>' +
+        '<label>Tu correo<input id="supEmail" type="email" autocomplete="email" maxlength="120" placeholder="nombre@correo.com"></label>' +
+        '<label>¿Sobre qué es?<div class="topics" id="supTopics"></div></label>' +
+        '<label>Tu mensaje<textarea id="supMsg" maxlength="1500" placeholder="Explícanos con detalle qué pasa y qué estabas haciendo"></textarea></label>' +
+        '<div class="sup-file"><button type="button" id="supAttach"><span class="icon">attach_file</span>Adjuntar captura</button><span id="supFileName"></span></div>' +
+        '<button type="submit" class="sup-send" id="supSend">Enviar mensaje</button>' +
+        '<div class="sup-legal"><span class="icon">lock</span>Usamos tu correo solo para atenderte. <a href="privacidad.html" target="_blank">Privacidad</a></div>';
+      body.appendChild(f);
+      var tp = $("supTopics");
+      TOPICS.forEach(function (name) {
+        var b = el("button", topic === name ? "on" : "", name); b.type = "button";
+        b.onclick = function () { topic = topic === name ? "" : name; tp.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x.textContent === topic); }); };
+        tp.appendChild(b);
+      });
+      if (draft) {
+        $("supMsg").value = input.value || "Hola, SAOKO se cerró de golpe. Les envío el reporte del error.";
+        $("supEmail").placeholder = "Opcional, para responderte";
+        say("El reporte del error ya va adjunto. Cuéntanos qué estabas haciendo. No necesitas cuenta.");
+        topic = "Un error en la app"; tp.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x.textContent === topic); });
+      }
+      $("supAttach").onclick = function () { fileInput.click(); };
+      f.onsubmit = function (e) {
+        e.preventDefault();
+        var email = $("supEmail").value.trim(), msg = $("supMsg").value.trim();
+        if (!draft && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say("Escribe un correo válido para poder responderte.", true); $("supEmail").focus(); return; }
+        if (!msg && !pendingFile) { say("Escribe tu mensaje.", true); $("supMsg").focus(); return; }
+        var text = (topic ? "[" + topic + "] " : "") + msg;
+        $("supSend").disabled = true; say("Enviando…");
+        withFile(function (file) {
+          call("support", { action: "open", source: "web", body: text, email: email, name: $("supName").value.trim(), draft: draft, file: file }).then(function (r) {
+            store("saoko-support", r.token); draft = null; pendingFile = null; lastCount = -1;
+            say(""); body.innerHTML = ""; supportView();
+          }).catch(function (e) { $("supSend").disabled = false; say(e.message, true); });
+        });
+      };
+    }
+    function withFile(cb) {
+      if (!pendingFile) return cb(null);
+      var fr = new FileReader();
+      fr.onload = function () { cb({ name: pendingFile.name, mime: pendingFile.type || "application/octet-stream", data: String(fr.result).split(",")[1] }); };
+      fr.onerror = function () { say("No se pudo leer el archivo.", true); cb(null); };
+      fr.readAsDataURL(pendingFile);
+    }
+    fileInput.onchange = function () {
+      var f = fileInput.files && fileInput.files[0]; fileInput.value = "";
+      if (!f) return;
+      if (f.size > 8 * 1024 * 1024) { say("El archivo pesa más de 8 MB.", true); return; }
+      pendingFile = f;
+      var n = $("supFileName"); if (n) n.textContent = f.name;
+      else say("Adjunto: " + f.name + " (se envía con tu próximo mensaje)");
+    };
+    attachBtn.onclick = function () { fileInput.click(); };
+    function loadSupport(first) {
+      var token = store("saoko-support");
+      if (!token || tab !== "support") return;
+      call("support", { action: "list", token: token }).then(function (r) { render(r.messages || [], r.status, r.ticket); })
+        .catch(function (e) {
+          if (/encontramos/.test(e.message)) { store("saoko-support", null); if (tab === "support") { body.innerHTML = ""; supportView(); } }
+          else if (first) say(e.message, true);
+        });
+    }
+    function render(msgs, status, ticket) {
+      if (tab !== "support") return;
+      var visible = msgs.filter(function (m) { return !m.deleted; });
+      if (visible.length === lastCount && body.childElementCount) return; // nada nuevo
+      lastCount = visible.length;
+      caseBox.hidden = false;
+      $("caseId").textContent = ticket ? "#" + ticket : "";
+      $("caseState").textContent = status === "closed" ? "Resuelto" : "Abierto";
+      $("caseState").classList.toggle("closed", status === "closed");
+      body.innerHTML = "";
+      var lastDay = "";
+      visible.forEach(function (m, i) {
+        var d = new Date(m.created_at);
+        var dl = dayLabel(d); if (dl !== lastDay) { body.appendChild(el("div", "day", dl)); lastDay = dl; }
+        var text = m.body || "", who = "team", label = "Equipo SAOKO";
+        if (m.from_admin && /^MAYA®:\s*/.test(text)) { text = text.replace(/^MAYA®:\s*/, ""); who = "maya"; label = "Respuesta automática"; }
+        var t = bubble(text || (m.attachment ? "" : "…"), !m.from_admin, m.from_admin ? { who: who, label: label, time: d } : { time: d });
+        if (m.attachment && m.attachment.url) {
+          var box = t.parentNode;
+          if (/^image\//.test(m.attachment.mime || "") || /\.(jpe?g|png|webp)$/i.test(m.attachment.name || "")) {
+            var im = el("img", "att"); im.src = m.attachment.url; im.alt = m.attachment.name || "Captura"; box.insertBefore(im, box.lastChild);
+          } else {
+            var a = el("a", "file"); a.href = m.attachment.url; a.target = "_blank"; a.rel = "noopener";
+            a.innerHTML = '<span class="icon">description</span>'; a.appendChild(document.createTextNode(m.attachment.name || "Archivo")); box.insertBefore(a, box.lastChild);
+          }
+        }
+        if (i === 0 && !m.from_admin) body.appendChild(el("div", "sys", "Recibimos tu mensaje. Una persona del equipo te responde aquí; puedes cerrar esta ventana y volver cuando quieras."));
+      });
+      if (status === "closed") body.appendChild(el("div", "sys", "Este caso está resuelto. Si escribes de nuevo, se vuelve a abrir."));
+      body.scrollTop = body.scrollHeight;
+    }
+    function sendSupport(text) {
+      var token = store("saoko-support");
+      say("Enviando…");
+      withFile(function (file) {
+        call("support", { action: "send", token: token, body: text, draft: draft, file: file }).then(function (r) {
+          draft = null; pendingFile = null; say("");
+          loadSupport();
+        }).catch(function (e) { say(e.message, true); input.value = text; });
+      });
+    }
+    $("caseNew").onclick = function () {
+      if (!confirm("¿Empezar una consulta nueva? La conversación actual queda guardada para el equipo.")) return;
+      store("saoko-support", null); lastCount = -1; setTab("support");
+    };
+
+    // ----- Panel -----
+    function setTab(t) {
+      tab = t; say(""); lastCount = -1;
+      panel.querySelectorAll(".chat-tabs button").forEach(function (b) { var on = b.getAttribute("data-tab") === t; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+      $("chatStatus").lastChild.textContent = t === "help" ? "Responde al instante, las 24 horas" : "Respondemos en menos de 24 horas";
+      clearInterval(supTimer);
+      if (t === "support") supTimer = setInterval(loadSupport, 8000);
+      body.innerHTML = "";
+      if (t === "help") helpView(); else supportView();
+    }
+    function openChat(t) {
+      panel.hidden = false; dim.hidden = false; document.documentElement.classList.add("chat-open");
+      if (window.matchMedia("(max-width: 600px)").matches) document.body.style.overflow = "hidden";
+      setTab(t || tab);
+      if (!window.matchMedia("(max-width: 600px)").matches && !form.hidden) input.focus();
+    }
+    function closeChat() { panel.hidden = true; dim.hidden = true; document.documentElement.classList.remove("chat-open"); document.body.style.overflow = ""; clearInterval(supTimer); }
+    fab.onclick = function () { if (panel.hidden) openChat(); else closeChat(); };
+    $("chatMin").onclick = closeChat;
+    dim.onclick = closeChat;
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeChat(); sheet.hidden = true; } });
+    panel.querySelectorAll(".chat-tabs button").forEach(function (b) { b.onclick = function () { setTab(b.getAttribute("data-tab")); }; });
+    document.querySelectorAll(".js-chat").forEach(function (a) { a.onclick = function (e) { e.preventDefault(); openChat(a.getAttribute("data-tab")); }; });
+    // Las páginas legales enlazan a saokomusic.com/#soporte: abre el Servicio al cliente.
+    // Desde la pantalla de error de la app: #soporte&reporte=<id> (reporte y captura ya subidos).
+    var hm = /^#soporte(?:&reporte=([0-9a-f]{24}))?(?:&|$)/.exec(location.hash);
+    if (hm) {
+      draft = hm[1] || null;
+      if (draft) input.value = "Hola, SAOKO se cerró de golpe. Les envío el reporte del error" + (/&captura=1/.test(location.hash) ? " y una captura." : ".");
+      history.replaceState(null, "", location.pathname + location.search);
+      openChat("support");
+    }
+    form.onsubmit = function (e) {
+      e.preventDefault();
+      var text = input.value.trim();
+      if (!text && !(tab === "support" && pendingFile)) return;
+      input.value = ""; input.style.height = "";
+      if (tab === "help") ask(text); else sendSupport(text);
+    };
+    input.oninput = function () { input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, 120) + "px"; };
+    input.onkeydown = function (e) { if (e.key === "Enter" && !e.shiftKey && !window.matchMedia("(max-width: 600px)").matches) { e.preventDefault(); form.requestSubmit(); } };
+  })();
+</script>
+<script>
+(() => {
+  const code = (new URLSearchParams(location.search).get("ref") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+  if (code.length < 4) return;
+  const box = document.getElementById("saoko-ref");
+  document.getElementById("saoko-ref-code").textContent = code;
+  document.getElementById("saoko-ref-copy").onclick = () => navigator.clipboard && navigator.clipboard.writeText(code).then(() => { document.getElementById("saoko-ref-copy").textContent = "Copiado"; });
+  box.hidden = false;
+})();
+</script>
+</body>
+</html>
