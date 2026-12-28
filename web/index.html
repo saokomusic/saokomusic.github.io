@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <!-- Solo se ejecuta código de SAOKO y el reproductor oficial de YouTube: nada escrito dentro de la página. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.youtube.com; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https:; media-src https: blob:; connect-src 'self' https://*.supabase.co https://lrclib.net; frame-src https://www.youtube-nocookie.com https://www.youtube.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SAOKO Web · Escucha en tu navegador</title>
+  <meta name="description" content="SAOKO Web: música, radios del mundo, buscar con la voz, reconocer canciones, letra sincronizada y tu Cuenta SAOKO en tu navegador.">
+  <meta name="theme-color" content="#0D0C0E">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="saoko-url" content="https://vzgpgvxjppfhrvdxwrvp.supabase.co">
+  <meta name="saoko-key" content="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ6Z3BndnhqcHBmaHJ2ZHh3cnZwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMxMTcwMTEsImV4cCI6MjEwODY5MzAxMX0.r6-gqhFfqeXkBgRQpqoJzv9zXYagfIIfaeMbiCbRFMY">
+  <link rel="canonical" href="https://saokomusic.com/web/">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png">
+  <link rel="preload" as="font" type="font/woff2" href="poppins-extralight.woff2" crossorigin>
+  <link rel="stylesheet" href="app.css">
+  <script src="/vendor/supabase-2.45.4.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body class="boot">
+  <div id="splash" aria-hidden="true"><div><canvas width="600" height="600"></canvas><img src="/img/favicon.svg" alt=""></div><p>by <b>MAYA</b></p></div>
+  <div id="glow" aria-hidden="true"></div>
+  <nav id="nav" aria-label="Secciones"></nav>
+  <header id="top"></header>
+  <main id="main" tabindex="-1"></main>
+  <aside id="np" aria-label="Sonando ahora"><div id="stage"><div id="yt"></div><div id="yt2"></div><img id="stageArt" alt=""></div><div id="npBody"></div></aside>
+  <footer id="bar" aria-label="Reproductor"></footer>
+  <div id="toasts" role="status" aria-live="polite"></div>
+  <noscript>SAOKO Web necesita JavaScript.</noscript>
+</body>
+</html>
